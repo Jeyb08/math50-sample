@@ -1,0 +1,1720 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Math 50 – Applied Calculus | UP Tacloban (1st Sem AY 2026–2027)</title>
+  <style>
+    :root {
+      --up-maroon: #7b1113;
+      --up-maroon-dark: #5a0c0e;
+      --up-maroon-soft: #fdf3f3;
+      --up-green: #014421;
+      --up-green-soft: #f1f8f4;
+      --up-gold: #b45309;
+      --up-gold-soft: #fffbeb;
+      --slate-900: #0f172a;
+      --slate-800: #1e293b;
+      --slate-700: #334155;
+      --slate-600: #475569;
+      --slate-300: #cbd5e1;
+      --slate-200: #e2e8f0;
+      --slate-100: #f1f5f9;
+      --bg: #f8fafc;
+      --card: #ffffff;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Helvetica, Arial, sans-serif;
+      font-size: 15px;
+      line-height: 1.6;
+      color: var(--slate-900);
+      background: var(--bg);
+    }
+
+    a { color: var(--up-maroon); text-decoration: none; font-weight: 500; }
+    a:hover { text-decoration: underline; }
+
+    .container {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 18px 16px 48px;
+    }
+
+    /* Hero Banner */
+    .hero {
+      background: linear-gradient(135deg, var(--up-maroon) 0%, #4e090b 100%);
+      color: #ffffff;
+      border-radius: 14px;
+      padding: 26px 28px;
+      margin-bottom: 18px;
+      box-shadow: 0 6px 20px rgba(123, 17, 19, 0.18);
+      position: relative;
+    }
+
+    .hero-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .univ-tag {
+      display: inline-block;
+      background: rgba(255, 255, 255, 0.16);
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      font-size: 0.76rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      padding: 4px 10px;
+      border-radius: 6px;
+      margin-bottom: 8px;
+    }
+
+    .hero h1 {
+      margin: 0 0 4px;
+      font-size: 1.85rem;
+      line-height: 1.2;
+    }
+
+    .hero-sub {
+      font-size: 0.96rem;
+      opacity: 0.92;
+      margin: 0 0 12px;
+    }
+
+    .epigraph {
+      font-style: italic;
+      font-size: 0.9rem;
+      background: rgba(0, 0, 0, 0.22);
+      border-left: 3px solid #fbbf24;
+      padding: 8px 14px;
+      border-radius: 0 8px 8px 0;
+      max-width: 680px;
+    }
+
+    .hero-actions {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .hero-btn {
+      cursor: pointer;
+      background: #ffffff;
+      color: var(--up-maroon);
+      border: none;
+      font-size: 0.82rem;
+      font-weight: 700;
+      padding: 8px 14px;
+      border-radius: 8px;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      text-decoration: none;
+      transition: transform 0.12s ease, background 0.15s ease;
+    }
+
+    .hero-btn:hover {
+      background: #f8fafc;
+      text-decoration: none;
+      transform: translateY(-1px);
+    }
+
+    .hero-btn.secondary {
+      background: rgba(255, 255, 255, 0.14);
+      color: #ffffff;
+      border: 1px solid rgba(255, 255, 255, 0.32);
+    }
+
+    .hero-btn.secondary:hover {
+      background: rgba(255, 255, 255, 0.24);
+    }
+
+    /* Primary Navigation Tabs */
+    .nav-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      background: var(--card);
+      border: 1px solid var(--slate-200);
+      border-radius: 12px;
+      padding: 8px;
+      margin-bottom: 20px;
+      box-shadow: 0 1px 4px rgba(15, 23, 42, 0.04);
+    }
+
+    .nav-tab {
+      cursor: pointer;
+      border: none;
+      background: transparent;
+      color: var(--slate-700);
+      font-size: 0.9rem;
+      font-weight: 600;
+      padding: 9px 15px;
+      border-radius: 8px;
+      transition: all 0.15s ease;
+    }
+
+    .nav-tab:hover {
+      background: var(--slate-100);
+      color: var(--slate-900);
+    }
+
+    .nav-tab.active {
+      background: var(--up-maroon);
+      color: #ffffff;
+    }
+
+    .tab-panel { display: none; }
+    .tab-panel.active { display: block; }
+
+    /* Cards & Grid */
+    .card {
+      background: var(--card);
+      border: 1px solid var(--slate-200);
+      border-radius: 12px;
+      padding: 22px 24px;
+      margin-bottom: 18px;
+      box-shadow: 0 1px 4px rgba(15, 23, 42, 0.03);
+    }
+
+    .card h2 {
+      margin: 0 0 12px;
+      font-size: 1.25rem;
+      color: var(--up-maroon);
+      border-bottom: 2px solid var(--slate-100);
+      padding-bottom: 6px;
+    }
+
+    .card h3 {
+      margin: 16px 0 8px;
+      font-size: 1.04rem;
+      color: var(--slate-900);
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 18px;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+    }
+
+    @media (max-width: 820px) {
+      .grid-2, .grid-3 { grid-template-columns: 1fr; }
+    }
+
+    .meta-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .pill {
+      background: var(--slate-100);
+      border: 1px solid var(--slate-200);
+      border-radius: 8px;
+      padding: 6px 12px;
+      font-size: 0.86rem;
+    }
+
+    .callout {
+      background: var(--up-green-soft);
+      border-left: 4px solid var(--up-green);
+      padding: 12px 16px;
+      border-radius: 0 8px 8px 0;
+      margin: 12px 0;
+      font-size: 0.93rem;
+    }
+
+    .callout.maroon {
+      background: var(--up-maroon-soft);
+      border-left-color: var(--up-maroon);
+    }
+
+    /* Tables */
+    .table-wrap {
+      overflow-x: auto;
+      margin: 10px 0;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.9rem;
+    }
+
+    th, td {
+      text-align: left;
+      padding: 10px 12px;
+      border-bottom: 1px solid var(--slate-200);
+      vertical-align: top;
+    }
+
+    th {
+      background: var(--slate-100);
+      font-weight: 700;
+      color: var(--slate-900);
+    }
+
+    tr:hover td {
+      background: #fafafa;
+    }
+
+    /* Badges & Interactive Chips */
+    .chip {
+      display: inline-block;
+      font-size: 0.76rem;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 999px;
+      cursor: pointer;
+      border: 1px solid transparent;
+      margin: 2px 3px 2px 0;
+    }
+
+    .chip.sg {
+      background: var(--up-maroon-soft);
+      color: var(--up-maroon);
+      border-color: #f3c6c7;
+    }
+
+    .chip.sg:hover {
+      background: var(--up-maroon);
+      color: #ffffff;
+    }
+
+    .chip.ref {
+      background: var(--up-green-soft);
+      color: var(--up-green);
+      border-color: #bde0cc;
+    }
+
+    .chip.ref:hover {
+      background: var(--up-green);
+      color: #ffffff;
+    }
+
+    .tag-f2f {
+      display: inline-block;
+      background: #dbeafe;
+      color: #1e40af;
+      font-size: 0.74rem;
+      font-weight: 700;
+      padding: 2px 7px;
+      border-radius: 5px;
+    }
+
+    .tag-asynch {
+      display: inline-block;
+      background: #f1f5f9;
+      color: #334155;
+      font-size: 0.74rem;
+      font-weight: 700;
+      padding: 2px 7px;
+      border-radius: 5px;
+    }
+
+    .tag-exam {
+      display: inline-block;
+      background: #fef3c7;
+      color: #92400e;
+      font-size: 0.74rem;
+      font-weight: 700;
+      padding: 2px 7px;
+      border-radius: 5px;
+    }
+
+    /* Schedule Filter Bar */
+    .filter-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 14px;
+      align-items: center;
+      background: var(--slate-100);
+      padding: 12px;
+      border-radius: 10px;
+    }
+
+    .filter-bar input, .filter-bar select {
+      padding: 8px 11px;
+      border: 1px solid var(--slate-300);
+      border-radius: 7px;
+      font-size: 0.88rem;
+      background: #ffffff;
+    }
+
+    .filter-bar input { flex: 1; min-width: 210px; }
+
+    /* Accordion / Details */
+    details.acc {
+      border: 1px solid var(--slate-200);
+      border-radius: 9px;
+      margin-bottom: 10px;
+      background: #ffffff;
+      overflow: hidden;
+    }
+
+    details.acc summary {
+      cursor: pointer;
+      padding: 12px 16px;
+      font-weight: 700;
+      background: var(--slate-100);
+      color: var(--slate-900);
+      list-style: none;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    details.acc summary::-webkit-details-marker { display: none; }
+    details.acc summary::after {
+      content: "+";
+      font-size: 1.2rem;
+      color: var(--up-maroon);
+      font-weight: 700;
+    }
+    details.acc[open] summary::after { content: "−"; }
+
+    .acc-body {
+      padding: 14px 18px;
+      border-top: 1px solid var(--slate-200);
+    }
+
+    /* Study Guide Selector Pills */
+    .sg-selector {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 16px;
+    }
+
+    .sg-btn {
+      cursor: pointer;
+      border: 1px solid var(--slate-300);
+      background: #ffffff;
+      color: var(--slate-800);
+      font-weight: 700;
+      font-size: 0.86rem;
+      padding: 8px 14px;
+      border-radius: 8px;
+    }
+
+    .sg-btn.active {
+      background: var(--up-green);
+      color: #ffffff;
+      border-color: var(--up-green);
+    }
+
+    .sg-view { display: none; }
+    .sg-view.active { display: block; }
+
+    /* Grade Calculator */
+    .calc-box {
+      background: var(--slate-100);
+      border: 1px solid var(--slate-200);
+      border-radius: 10px;
+      padding: 16px;
+    }
+
+    .calc-row {
+      display: grid;
+      grid-template-columns: 1.4fr 1fr;
+      gap: 10px;
+      align-items: center;
+      margin-bottom: 10px;
+    }
+
+    .calc-row input {
+      width: 100%;
+      padding: 7px 10px;
+      border: 1px solid var(--slate-300);
+      border-radius: 6px;
+      font-size: 0.92rem;
+    }
+
+    .calc-result {
+      background: #ffffff;
+      border-left: 4px solid var(--up-maroon);
+      padding: 10px 14px;
+      border-radius: 0 8px 8px 0;
+      margin-top: 12px;
+      font-weight: 600;
+    }
+
+    /* Instructor Cards */
+    .inst-card {
+      border: 1px solid var(--slate-200);
+      border-top: 4px solid var(--up-green);
+      border-radius: 10px;
+      padding: 16px;
+      background: #ffffff;
+    }
+
+    .btn-link {
+      display: inline-block;
+      background: var(--up-maroon);
+      color: #ffffff !important;
+      padding: 8px 14px;
+      border-radius: 7px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      margin-top: 8px;
+      text-decoration: none !important;
+    }
+
+    .btn-link:hover { background: var(--up-maroon-dark); }
+
+    /* Modal */
+    .modal-backdrop {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.55);
+      z-index: 999;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+
+    .modal-backdrop.open { display: flex; }
+
+    .modal-card {
+      background: #ffffff;
+      width: 100%;
+      max-width: 680px;
+      max-height: 85vh;
+      border-radius: 12px;
+      border-top: 5px solid var(--up-maroon);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      box-shadow: 0 20px 45px rgba(0, 0, 0, 0.25);
+    }
+
+    .modal-head {
+      padding: 12px 18px;
+      background: var(--slate-100);
+      border-bottom: 1px solid var(--slate-200);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .modal-body {
+      padding: 18px 20px;
+      overflow-y: auto;
+    }
+
+    @media print {
+      .nav-tabs, .filter-bar, .hero-actions, .sg-selector { display: none !important; }
+      .tab-panel, .sg-view { display: block !important; }
+      body { background: #ffffff; }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+
+    <!-- HERO HEADER -->
+    <header class="hero">
+      <div class="hero-top">
+        <div>
+          <span class="univ-tag">University of the Philippines Tacloban • College of Science</span>
+          <h1>Math 50 – Applied Calculus</h1>
+          <p class="hero-sub">Course Guide, Interactive Study Schedule &amp; Module Hub • First Semester AY 2026–2027</p>
+        </div>
+        <div class="hero-actions">
+          <a class="hero-btn" href="https://lms.uptacloban.edu.ph" target="_blank" rel="noopener">Open UPTac LMS ↗</a>
+          <button class="hero-btn secondary" onclick="window.print()">Print / Save PDF</button>
+          <button class="hero-btn secondary" onclick="window.open(window.location.href, '_blank', 'noopener')">Fullscreen ↗</button>
+        </div>
+      </div>
+      <div class="epigraph">
+        “Education is not the learning of facts, but the training of the mind to think.” — Albert Einstein
+      </div>
+    </header>
+
+    <!-- PRIMARY NAVIGATION TABS -->
+    <nav class="nav-tabs" role="tablist">
+      <button class="nav-tab active" onclick="switchTab('overview', this)">1. Course Guide &amp; Syllabus</button>
+      <button class="nav-tab" onclick="switchTab('schedule', this)">2. Study Schedule</button>
+      <button class="nav-tab" onclick="switchTab('guides', this)">3. Study Guides (Modules 1–5)</button>
+      <button class="nav-tab" onclick="switchTab('grading', this)">4. Grading, Rubrics &amp; Policies</button>
+      <button class="nav-tab" onclick="switchTab('refs', this)">5. References &amp; Video Hub</button>
+    </nav>
+
+    <!-- =========================================================
+         TAB 1: OVERVIEW & SYLLABUS
+    ========================================================== -->
+    <section id="tab-overview" class="tab-panel active">
+      <div class="card">
+        <h2>Course Description &amp; Quick Facts</h2>
+        <div class="meta-pills">
+          <span class="pill"><strong>Credit:</strong> 4.0 Units</span>
+          <span class="pill"><strong>Prerequisite:</strong> None</span>
+          <span class="pill"><strong>Delivery:</strong> Blended Learning Model 3 (Memo No. PBA-2025-24)</span>
+          <span class="pill"><strong>Primary Portal:</strong> <a href="https://lms.uptacloban.edu.ph" target="_blank" rel="noopener">lms.uptacloban.edu.ph</a></span>
+        </div>
+
+        <div class="callout maroon">
+          <strong>Official Syllabus Coverage:</strong> Limits; continuity; derivatives of algebraic, exponential, and logarithmic functions; applications of derivatives; related rates; differentials; extrema of functions; indeterminate forms; curve sketching; optimization; indefinite integrals; definite integrals; differential equations and their applications.
+        </div>
+
+        <p>
+          <strong>Applied Calculus</strong> is an introductory course exploring the fundamental theory, principles, and applications of differential and integral calculus. <strong>Differential calculus</strong> focuses on rates of change—extending everyday speed (<em>“bilis”</em> in Tagalog, <em>“kalaksion”</em> in Waray-Waray, <em>“kapaspason”</em> in Cebuano, and <em>“kadasigon”</em> in Karay-a/Hiligaynon) to <strong>instantaneous speed</strong>, accurate curve sketching, and business optimization (maximizing profit and minimizing cost).
+        </p>
+        <p>
+          <strong>Integral calculus</strong> reverses differentiation, measuring accumulated quantities and areas with applications across business, economics, and the sciences. Beginning with a review of functions and limits, the course builds systematic problem-solving fluency through consistent practice.
+        </p>
+      </div>
+
+      <div class="grid-2">
+        <div class="card">
+          <h2>Course Outcomes</h2>
+          <p>Upon successful completion of Math 50, students will be able to:</p>
+          <ol>
+            <li><strong>Discuss</strong> the fundamental concepts, processes, and main results in calculus.</li>
+            <li><strong>Use</strong> appropriate techniques to find the limits, derivatives, and integrals of functions.</li>
+            <li><strong>Analyze</strong> the behavior of functions in terms of their continuity, extreme values, concavity, and asymptotes.</li>
+            <li><strong>Formulate</strong> suitable mathematical models describing situational problems.</li>
+            <li><strong>Engage</strong> in problem-solving using appropriate calculus concepts, models, and tools learned.</li>
+          </ol>
+        </div>
+
+        <div class="card">
+          <h2>Mode of Teaching &amp; Learning (Blended Model 3)</h2>
+          <p>
+            Per <a href="https://drive.google.com/file/d/1YT2nEVW8TAiJQKxYLhcCR1GlryHyUwIA/view?usp=sharing" target="_blank" rel="noopener">Memo No. PBA-2025-24 (Guidelines for AY 2026–2027)</a>, students prepare asynchronously before class while face-to-face sessions focus on boardworks, peer discussions, and short clarifying lectures.
+          </p>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Remote / Asynchronous Online</th>
+                  <th>Face-to-Face in the Classroom</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>
+                    • Reading assigned textbook sections<br/>
+                    • Viewing recommended lecture videos<br/>
+                    • Working on practice assignments<br/>
+                    • Answering online check-up &amp; module quizzes<br/>
+                    • Participating in LMS discussion forums
+                  </td>
+                  <td>
+                    • Participating in classroom discussions<br/>
+                    • Boardworks &amp; collaborative exercise solving<br/>
+                    • Consultation &amp; feedback on assignments<br/>
+                    • Proctored long exams and quizzes<br/>
+                    • Class presentations or demonstrations
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>Course Outline (Click a Module to Inspect Subtopics)</h2>
+
+        <details class="acc" open>
+          <summary>Module 1: Preliminaries</summary>
+          <div class="acc-body">
+            <ul>
+              <li><strong>1A:</strong> Functions and Their Graphs</li>
+              <li><strong>1B:</strong> Inverse of a Function</li>
+              <li><strong>1C:</strong> Exponential and Logarithmic Functions</li>
+              <li><strong>1D:</strong> Functions as Mathematical Models <em>(paired with 4C: Exponential Growth and Decay in Study Guide 1)</em></li>
+            </ul>
+            <button class="chip sg" onclick="openStudyGuide(1)">Open Study Guide 1 →</button>
+          </div>
+        </details>
+
+        <details class="acc">
+          <summary>Module 2: Limits and Continuity</summary>
+          <div class="acc-body">
+            <ul>
+              <li><strong>2A:</strong> The Limit of a Function</li>
+              <li><strong>2B:</strong> Calculating Limits Using the Limit Laws</li>
+              <li><strong>2C:</strong> Infinite Limits; Vertical Asymptotes</li>
+              <li><strong>2D:</strong> Limits at Infinity; Horizontal Asymptotes</li>
+              <li><strong>2E:</strong> Continuity of a Function</li>
+            </ul>
+            <button class="chip sg" onclick="openStudyGuide(2)">Open Study Guide 2 →</button>
+          </div>
+        </details>
+
+        <details class="acc">
+          <summary>Module 3: Derivatives and Rules of Differentiation</summary>
+          <div class="acc-body">
+            <ul>
+              <li><strong>3A:</strong> Tangent Line Problem</li>
+              <li><strong>3B:</strong> Definition and Interpretation of Derivatives (slope predictor formula &amp; rate of change)</li>
+              <li><strong>3C:</strong> The Sum, Product, and Quotient Rules</li>
+              <li><strong>3D:</strong> The Chain Rule</li>
+              <li><strong>3E:</strong> Implicit Differentiation</li>
+              <li><strong>3F:</strong> Higher-Order Derivatives</li>
+              <li><strong>3G:</strong> Derivatives of Exponential and Logarithmic Functions</li>
+            </ul>
+            <button class="chip sg" onclick="openStudyGuide(3)">Open Study Guide 3 →</button>
+          </div>
+        </details>
+
+        <details class="acc">
+          <summary>Module 4: Applications of Differentiation</summary>
+          <div class="acc-body">
+            <ul>
+              <li><strong>4A:</strong> Applications in Business, Economics, and the Natural and Physical Sciences</li>
+              <li><strong>4B:</strong> Rectilinear Motion</li>
+              <li><strong>4C:</strong> Exponential Growth and Decay</li>
+              <li><strong>4D:</strong> Related Rates Problems</li>
+              <li><strong>4E:</strong> Other Applications (extrema, curve sketching, Mean Value Theorem, optimization problems)</li>
+            </ul>
+            <button class="chip sg" onclick="openStudyGuide(4)">Open Study Guide 4 →</button>
+          </div>
+        </details>
+
+        <details class="acc">
+          <summary>Module 5: Integrals and Their Applications</summary>
+          <div class="acc-body">
+            <ul>
+              <li><strong>5A:</strong> The Indefinite Integral &nbsp;|&nbsp; <strong>5B:</strong> Rules of Integration</li>
+              <li><strong>5C:</strong> The Substitution Rule &nbsp;|&nbsp; <strong>5D:</strong> Integration by Parts</li>
+              <li><strong>5E:</strong> Integrals of Exponential and Logarithmic Functions</li>
+              <li><strong>5F:</strong> Overview of the Area Problem as a Limit: Sigma Notation</li>
+              <li><strong>5G:</strong> The Definite Integral &nbsp;|&nbsp; <strong>5H:</strong> Evaluating Definite Integrals</li>
+              <li><strong>5I:</strong> The Fundamental Theorem of Calculus</li>
+              <li><strong>5J:</strong> Areas between Curves and Applications</li>
+            </ul>
+            <button class="chip sg" onclick="openStudyGuide(5)">Open Study Guide 5 →</button>
+          </div>
+        </details>
+      </div>
+
+      <div class="card">
+        <h2>Course Instructors &amp; Consultation</h2>
+        <div class="grid-2">
+          <div class="inst-card">
+            <h3 style="margin-top:0;">Dave Palen</h3>
+            <p style="margin:4px 0; color:var(--slate-600);">
+              Department of Computer Sciences and Mathematics<br/>
+              College of Science, University of the Philippines Tacloban
+            </p>
+            <p style="margin:8px 0 0;"><strong>Consultation:</strong> Within official class schedule or via LMS / email request.</p>
+          </div>
+
+          <div class="inst-card">
+            <h3 style="margin-top:0;">JB Lusegro</h3>
+            <p style="margin:4px 0; color:var(--slate-600);">
+              Department of Computer Sciences and Mathematics<br/>
+              College of Science, University of the Philippines Tacloban<br/>
+              Email: <a href="mailto:jblusegro@up.edu.ph">jblusegro@up.edu.ph</a>
+            </p>
+            <p style="margin:8px 0 4px;"><strong>Consultation Hours:</strong> Weekdays, 1:00 – 3:00 PM</p>
+            <a class="btn-link" href="https://calendar.app.google/VjtWcpDjrxbeC6Yd9" target="_blank" rel="noopener">Book Consultation Slot ↗</a>
+          </div>
+        </div>
+        <p style="margin-top:14px; font-style:italic; color:var(--slate-700);">
+          “Learning is most successful when it <strong>connects theory to practical application</strong>, encouraging both critical thinking and problem-solving abilities. In order to turn abstract ideas into practical tools that students can utilize in their careers, my method focuses on active engagement—whether through case studies, simulations, or group projects.”
+        </p>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         TAB 2: INTERACTIVE STUDY SCHEDULE (CLEANED & FIXED)
+    ========================================================== -->
+    <section id="tab-schedule" class="tab-panel">
+      <div class="card">
+        <h2>Consolidated Study Schedule (1st Sem AY 2026–2027)</h2>
+        <p>
+          Filter by module or session type, or click any <strong>Study Guide</strong> or <strong>Reference</strong> chip to view reading sections and video playlists immediately. <em>(Schedule cleaned to consolidate the rescheduled Exam 3 on Nov 9–10 and remove duplicate Module 5 entries.)</em>
+        </p>
+
+        <div class="filter-bar">
+          <input type="text" id="schedSearch" placeholder="Search topic, date, activity, or textbook section..." oninput="filterSchedule()" />
+          <select id="schedModule" onchange="filterSchedule()">
+            <option value="all">All Modules</option>
+            <option value="m1">Module 1: Preliminaries</option>
+            <option value="m2">Module 2: Limits &amp; Continuity</option>
+            <option value="m3">Module 3: Derivatives</option>
+            <option value="m4">Module 4: Applications of Derivatives</option>
+            <option value="m5">Module 5: Integrals</option>
+            <option value="exam">Exams &amp; Holidays</option>
+          </select>
+          <select id="schedType" onchange="filterSchedule()">
+            <option value="all">All Session Types</option>
+            <option value="f2f">Face-to-Face (F2F)</option>
+            <option value="asynch">Asynchronous (Asynch)</option>
+            <option value="exam">Long Exams</option>
+          </select>
+        </div>
+
+        <div class="table-wrap">
+          <table id="schedTable">
+            <thead>
+              <tr>
+                <th style="width:13%;">Date</th>
+                <th style="width:27%;">Topics / Milestone</th>
+                <th style="width:30%;">Required Readings &amp; Resources</th>
+                <th style="width:30%;">Learning Activities</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr data-mod="m1" data-type="f2f">
+                <td><strong>11 Aug</strong></td>
+                <td>Class Orientation</td>
+                <td>Math 50 Course Guide</td>
+                <td><span class="tag-f2f">F2F</span> Walk through course policies, grading, and Blended Model 3 workflow.</td>
+              </tr>
+              <tr data-mod="m1" data-type="asynch">
+                <td><strong>Before 13 Aug</strong></td>
+                <td><strong>1A</strong> – Functions and Their Graphs</td>
+                <td>
+                  <span class="chip ref" onclick="openRefModal('ref1')">Ref 1: Sec 1.1 &amp; 1.2</span>
+                  <span class="chip ref" onclick="openRefModal('ref6')">Ref 6</span>
+                  <span class="chip sg" onclick="openStudyGuide(1)">Study Guide 1</span>
+                </td>
+                <td><span class="tag-asynch">Activity 1.1-A</span> Read &amp; practice exercises from Ref 1; watch Ref 6 videos.</td>
+              </tr>
+              <tr data-mod="m1" data-type="f2f">
+                <td><strong>13–14, 17 Aug</strong></td>
+                <td><strong>1A</strong> – Functions &amp; Graphs (Lecture)</td>
+                <td><span class="chip ref" onclick="openRefModal('ref1')">Ref 1: Sec 1.1 &amp; 1.2</span></td>
+                <td><span class="tag-f2f">Activity 1.1-F</span> Attend lecture on Sections 1.1–1.2 and participate in boardworks.</td>
+              </tr>
+              <tr data-mod="m1" data-type="asynch">
+                <td><strong>Before 18 Aug</strong></td>
+                <td><strong>1B</strong> – Inverse Functions<br/><strong>1C</strong> – Exp &amp; Log Functions<br/><strong>4C</strong> – Exp Growth &amp; Decay</td>
+                <td>
+                  <span class="chip ref" onclick="openRefModal('ref1')">Ref 1: Sec 4.1 &amp; 4.2</span>
+                  <span class="chip ref" onclick="openRefModal('ref2')">Ref 2: Sec 1.4</span>
+                  <span class="chip ref" onclick="openRefModal('ref9')">Ref 9</span>
+                  <span class="chip sg" onclick="openStudyGuide(1)">Study Guide 1</span>
+                </td>
+                <td><span class="tag-asynch">Activity 1.2-A</span> Read &amp; solve exercises (excluding inverse trig); watch Ref 9 videos.</td>
+              </tr>
+              <tr data-mod="m1" data-type="f2f">
+                <td><strong>18, 20, 24–25 Aug</strong></td>
+                <td><strong>1B, 1C, 4C</strong> – Lecture &amp; Boardworks</td>
+                <td>
+                  <span class="chip ref" onclick="openRefModal('ref1')">Ref 1: Sec 4.1 &amp; 4.2</span>
+                  <span class="chip ref" onclick="openRefModal('ref2')">Ref 2: Sec 1.4</span>
+                </td>
+                <td><span class="tag-f2f">Activity 1.2-F</span> Attend lectures on exponential, logarithmic, and inverse functions; boardworks.</td>
+              </tr>
+              <tr data-mod="m1" data-type="asynch">
+                <td><strong>Before 27 Aug</strong></td>
+                <td><strong>1D</strong> – Functions as Mathematical Models</td>
+                <td>
+                  <span class="chip ref" onclick="openRefModal('ref1')">Ref 1: Sec 1.4</span>
+                  <span class="chip ref" onclick="openRefModal('ref6')">Ref 6</span>
+                  <span class="chip sg" onclick="openStudyGuide(1)">Study Guide 1</span>
+                </td>
+                <td><span class="tag-asynch">Activity 1.3-A</span> Read Ref 1 Sec 1.4 and watch modeling video recommendations.</td>
+              </tr>
+              <tr data-mod="m1" data-type="f2f">
+                <td><strong>27–28 Aug</strong></td>
+                <td><strong>1D</strong> – Mathematical Models (Lecture)</td>
+                <td><span class="chip ref" onclick="openRefModal('ref1')">Ref 1: Sec 1.4</span></td>
+                <td><span class="tag-f2f">Activity 1.2-F / 1.3-F</span> Lecture &amp; boardworks on functional modeling.</td>
+              </tr>
+              <tr data-mod="m1" data-type="f2f">
+                <td><strong>01, 03 Sep</strong></td>
+                <td>Module 1 Synthesis &amp; Assessment</td>
+                <td><span class="chip sg" onclick="openStudyGuide(1)">Study Guide 1</span></td>
+                <td><span class="tag-f2f">Activity 1.3-F</span> Take <strong>Quiz 1</strong> (20 mins) and review for Exam 1.</td>
+              </tr>
+              <tr data-mod="exam" data-type="exam">
+                <td><strong>04, 07 Sep</strong></td>
+                <td><strong>LONG EXAM 1 (Module 1)</strong></td>
+                <td>Preliminaries (1A–1D, 4C)</td>
+                <td><span class="tag-exam">Exam 1</span> Proctored face-to-face examination.</td>
+              </tr>
+
+              <!-- MODULE 2 -->
+              <tr data-mod="m2" data-type="asynch">
+                <td><strong>Before 08 Sep</strong></td>
+                <td><strong>2A</strong> – Limit of a Function<br/><strong>2B</strong> – Limit Laws</td>
+                <td>
+                  <span class="chip ref" onclick="openRefModal('ref1')">Ref 1: Sec 1.5 (to Ex 1.5.6)</span>
+                  <span class="chip ref" onclick="openRefModal('ref6')">Ref 6</span>
+                  <span class="chip sg" onclick="openStudyGuide(2)">Study Guide 2</span>
+                </td>
+                <td><span class="tag-asynch">Activity 2.1-A</span> Read Ref 1 Sec 1.5 and watch limit law video tutorials.</td>
+              </tr>
+              <tr data-mod="m2" data-type="f2f">
+                <td><strong>08, 10 Sep</strong></td>
+                <td><strong>2A &amp; 2B</strong> – Limits &amp; Limit Laws</td>
+                <td><span class="chip ref" onclick="openRefModal('ref1')">Ref 1: Sec 1.5</span></td>
+                <td><span class="tag-f2f">Activity 2.1-F</span> Attend face-to-face lecture and problem solving.</td>
+              </tr>
+              <tr data-mod="m2" data-type="asynch">
+                <td><strong>Before 11 Sep</strong></td>
+                <td><strong>2C</strong> – Infinite Limits; Vertical Asymptotes<br/><strong>2D</strong> – Limits at Infinity; Horizontal Asymptotes<br/><strong>2E</strong> – Continuity</td>
+                <td>
+                  <span class="chip ref" onclick="openRefModal('ref1')">Ref 1: Sec 1.5, 1.6 &amp; 3.3</span>
+                  <span class="chip ref" onclick="openRefModal('ref6')">Ref 6</span>
+                  <span class="chip sg" onclick="openStudyGuide(2)">Study Guide 2</span>
+                </td>
+                <td><span class="tag-asynch">Activity 2.2-A</span> Read Sections 1.5, 3.3 (to Ex 3.3.2), and 1.6 (to Ex 1.6.8); watch Ref 6.</td>
+              </tr>
+              <tr data-mod="m2" data-type="f2f">
+                <td><strong>11, 14, 15, 17 Sep</strong></td>
+                <td><strong>2C, 2D, 2E</strong> – Asymptotes &amp; Continuity</td>
+                <td><span class="chip sg" onclick="openStudyGuide(2)">Study Guide 2</span></td>
+                <td><span class="tag-f2f">Activity 2.2-F &amp; 2.3-F</span> Lectures &amp; group work on asymptotic behavior, one-sided limits, and continuity.</td>
+              </tr>
+              <tr data-mod="m2" data-type="f2f">
+                <td><strong>18, 21, 22 Sep</strong></td>
+                <td>Module 2 Wrap-Up &amp; Quiz 2</td>
+                <td><span class="chip sg" onclick="openStudyGuide(2)">Study Guide 2</span></td>
+                <td><span class="tag-f2f">Activity 2.4-F</span> Lecture continuation (18, 21 Sep); take <strong>Quiz 2</strong> on <strong>22 Sep</strong>.</td>
+              </tr>
+
+              <!-- MODULE 3 -->
+              <tr data-mod="m3" data-type="asynch">
+                <td><strong>Before 24 Sep</strong></td>
+                <td><strong>3A</strong> – Tangent Line Problem<br/><strong>3B</strong> – Definition &amp; Interpretation of Derivatives</td>
+                <td>
+                  <span class="chip ref" onclick="openRefModal('ref1')">Ref 1: Sec 2.1 &amp; 2.2</span>
+                  <span class="chip sg" onclick="openStudyGuide(3)">Study Guide 3</span>
+                </td>
+                <td><span class="tag-asynch">Activity 3.1-A</span> Read Sections 2.1–2.2 and practice differentiation exercises.</td>
+              </tr>
+              <tr data-mod="m3" data-type="f2f">
+                <td><strong>24, 25 Sep</strong></td>
+                <td><strong>3A &amp; 3B</strong> – Derivatives Lecture &amp; Group Work</td>
+                <td><span class="chip ref" onclick="openRefModal('ref1')">Ref 1: Sec 2.1 &amp; 2.2</span></td>
+                <td><span class="tag-f2f">Activity 3.1-F &amp; 3.2-F</span> Attend lecture and solve assigned derivative exercises in groups.</td>
+              </tr>
+              <tr data-mod="m3" data-type="asynch">
+                <td><strong>Before 28 Sep</strong></td>
+                <td><strong>3C</strong> – Sum, Product &amp; Quotient Rules<br/><strong>3F</strong> – Higher-Order Derivatives</td>
+                <td>
+                  <span class="chip ref" onclick="openRefModal('ref1')">Ref 1: Sec 2.3</span>
+                  <span class="chip sg" onclick="openStudyGuide(3)">Study Guide 3</span>
+                </td>
+                <td><span class="tag-asynch">Activity 3.3-A</span> Read Section 2.3 and practice section exercises.</td>
+              </tr>
+              <tr data-mod="m3" data-type="f2f">
+                <td><strong>28, 29 Sep</strong></td>
+                <td><strong>3C &amp; 3F</strong> – Product/Quotient Rules &amp; Higher Derivatives</td>
+                <td><span class="chip ref" onclick="openRefModal('ref1')">Ref 1: Sec 2.3</span></td>
+                <td><span class="tag-f2f">Activity 3.3-F</span> Lecture and boardworks on product, quotient, and higher-order derivatives.</td>
+              </tr>
+              <tr data-mod="m3" data-type="asynch">
+                <td><strong>Before 01 Oct</strong></td>
+                <td><strong>3D</strong> – The Chain Rule</td>
+                <td>
+                  <span class="chip ref" onclick="openRefModal('ref1')">Ref 1: Sec 2.4</span>
+                  <span class="chip sg" onclick="openStudyGuide(3)">Study Guide 3</span>
+                </td>
+                <td><span class="tag-asynch">Activity 3.4-A</span> Read Section 2.4 and practice Chain Rule exercises.</td>
+              </tr>
+              <tr data-mod="m3" data-type="f2f">
+                <td><strong>01, 02 Oct</strong></td>
+                <td><strong>3D</strong> – Chain Rule Lecture &amp; Quiz</td>
+                <td><span class="chip ref" onclick="openRefModal('ref1')">Ref 1: Sec 2.4</span></td>
+                <td><span class="tag-f2f">Activity 3.4-F</span> Lecture, boardworks, and take a short quiz.</td>
+              </tr>
+
+              <!-- MODULE 4 -->
+              <tr data-mod="m4" data-type="asynch">
+                <td><strong>Before 05 Oct</strong></td>
+                <td><strong>3E</strong> – Implicit Differentiation<br/><strong>4D</strong> – Related Rates Problems</td>
+                <td>
+                  <span class="chip ref" onclick="openRefModal('ref1')">Ref 1: Sec 2.6</span>
+                  <span class="chip ref" onclick="openRefModal('ref7')">Ref 7</span>
+                  <span class="chip sg" onclick="openStudyGuide(4)">Study Guide 4</span>
+                </td>
+                <td><span class="tag-asynch">Activity 4.1-A</span> Read Section 2.6 (Items 1–46) and watch Ref 7 videos.</td>
+              </tr>
+              <tr data-mod="m4" data-type="f2f">
+                <td><strong>05 Oct</strong></td>
+                <td><strong>3E &amp; 4D</strong> – Implicit Differentiation &amp; Related Rates</td>
+                <td><span class="chip ref" onclick="openRefModal('ref1')">Ref 1: Sec 2.6</span></td>
+                <td><span class="tag-f2f">Activity 4.1-F</span> Lecture and boardworks on implicit differentiation and related rates.</td>
+              </tr>
+              <tr data-mod="exam" data-type="exam">
+                <td><strong>05–07 Oct</strong></td>
+                <td><strong>READING BREAK</strong></td>
+                <td>—</td>
+                <td>Independent review for Exam 2 (Modules 2 &amp; 3).</td>
+              </tr>
+              <tr data-mod="m4" data-type="asynch">
+                <td><strong>Before 09 Oct</strong></td>
+                <td><strong>4A / 4E</strong> – Marginal Analysis &amp; Increments</td>
+                <td>
+                  <span class="chip ref" onclick="openRefModal('ref1')">Ref 1: Sec 2.5</span>
+                  <span class="chip ref" onclick="openRefModal('ref7')">Ref 7</span>
+                  <span class="chip sg" onclick="openStudyGuide(4)">Study Guide 4</span>
+                </td>
+                <td><span class="tag-asynch">Activity 4.2-A</span> Read Section 2.5 (Items 1–22), watch Ref 7, and prepare group assignment.</td>
+              </tr>
+              <tr data-mod="exam" data-type="exam">
+                <td><strong>09, 12 Oct</strong></td>
+                <td><strong>LONG EXAM 2 (Modules 2 &amp; 3)</strong> &amp; Marginal Analysis Session</td>
+                <td>Limits, Continuity &amp; Differentiation</td>
+                <td><span class="tag-exam">Exam 2</span> Proctored Exam 2 + <span class="tag-f2f">Activity 4.2-F</span> Marginal analysis lecture/boardworks.</td>
+              </tr>
+              <tr data-mod="m4" data-type="asynch">
+                <td><strong>Before 13 Oct</strong></td>
+                <td><strong>4E</strong> – Extrema, Concavity &amp; Curve Sketching</td>
+                <td>
+                  <span class="chip ref" onclick="openRefModal('ref1')">Ref 1: Sec 3.1, 3.2 &amp; 3.3</span>
+                  <span class="chip sg" onclick="openStudyGuide(4)">Study Guide 4</span>
+                </td>
+                <td><span class="tag-asynch">Activity 4.3-A</span> Read Sections 3.1–3.3 and practice polynomial curve sketching.</td>
+              </tr>
+              <tr data-mod="m4" data-type="f2f">
+                <td><strong>13, 15 Oct</strong></td>
+                <td><strong>4E</strong> – Group Presentations &amp; Curve Sketching</td>
+                <td><span class="chip ref" onclick="openRefModal('ref1')">Ref 1: Sec 3.1–3.3</span></td>
+                <td><span class="tag-f2f">Activity 4.3-F</span> Group presentations (from 4.1-F &amp; 4.2-A) followed by curve sketching lecture.</td>
+              </tr>
+              <tr data-mod="m4" data-type="asynch">
+                <td><strong>Before 16 Oct</strong></td>
+                <td><strong>4A</strong> – Optimization &amp; Elasticity of Demand</td>
+                <td>
+                  <span class="chip ref" onclick="openRefModal('ref1')">Ref 1: Sec 3.4</span>
+                  <span class="chip ref" onclick="openRefModal('ref8')">Ref 8</span>
+                  <span class="chip sg" onclick="openStudyGuide(4)">Study Guide 4</span>
+                </td>
+                <td><span class="tag-asynch">Activity 4.4-A</span> Read Section 3.4 (Items 1–44) and watch Ref 8 videos.</td>
+              </tr>
+              <tr data-mod="m4" data-type="f2f">
+                <td><strong>16, 19 Oct</strong></td>
+                <td><strong>4A</strong> – Optimization &amp; Elasticity Session</td>
+                <td><span class="chip ref" onclick="openRefModal('ref1')">Ref 1: Sec 3.4</span></td>
+                <td><span class="tag-f2f">Activity 4.4-F</span> Group presentations (4.3-F) + lecture on optimization and elasticity of demand.</td>
+              </tr>
+              <tr data-mod="m4" data-type="asynch">
+                <td><strong>Before 20 Oct</strong></td>
+                <td><strong>3G</strong> – Derivatives of Exp &amp; Log Functions</td>
+                <td>
+                  <span class="chip ref" onclick="openRefModal('ref1')">Ref 1: Sec 4.3</span>
+                  <span class="chip ref" onclick="openRefModal('ref9')">Ref 9</span>
+                  <span class="chip sg" onclick="openStudyGuide(4)">Study Guide 4</span>
+                </td>
+                <td><span class="tag-asynch">Activity 4.5-A</span> Read Section 4.3 (Items 1–72) and watch Ref 9 videos.</td>
+              </tr>
+              <tr data-mod="m4" data-type="f2f">
+                <td><strong>20, 22 Oct</strong></td>
+                <td><strong>3G</strong> – Exp &amp; Log Derivatives Lecture</td>
+                <td><span class="chip ref" onclick="openRefModal('ref1')">Ref 1: Sec 4.3</span></td>
+                <td><span class="tag-f2f">Activity 4.5-F</span> Boardwork presentations (4.4-F) + lecture on exponential/logarithmic derivatives.</td>
+              </tr>
+
+              <!-- MODULE 5 & EXAM 3 -->
+              <tr data-mod="m5" data-type="asynch">
+                <td><strong>Before 26 Oct</strong></td>
+                <td><strong>5A</strong> – Indefinite Integral<br/><strong>5B</strong> – Rules of Integration<br/><strong>5E</strong> – Exp &amp; Log Integrals</td>
+                <td>
+                  <span class="chip ref" onclick="openRefModal('ref1')">Ref 1: Sec 5.1</span>
+                  <span class="chip ref" onclick="openRefModal('ref10')">Ref 10</span>
+                  <span class="chip sg" onclick="openStudyGuide(5)">Study Guide 5</span>
+                </td>
+                <td><span class="tag-asynch">Activity 5.1-A</span> Read Section 5.1 (Items 1–30, 43–46) and watch Ref 10 videos.</td>
+              </tr>
+              <tr data-mod="m5" data-type="f2f">
+                <td><strong>26, 27 Oct</strong></td>
+                <td><strong>5A, 5B, 5E</strong> – Indefinite Integrals Lecture</td>
+                <td><span class="chip ref" onclick="openRefModal('ref1')">Ref 1: Sec 5.1</span></td>
+                <td><span class="tag-f2f">Activity 5.1-F</span> Lecture and practice exercise solving on antiderivatives and integration rules.</td>
+              </tr>
+              <tr data-mod="m5" data-type="asynch">
+                <td><strong>Before 30 Oct</strong></td>
+                <td><strong>5C</strong> – Substitution Rule<br/><strong>5F–5I</strong> – Sigma Notation, Definite Integrals &amp; FTC</td>
+                <td>
+                  <span class="chip ref" onclick="openRefModal('ref1')">Ref 1: Sec 5.2 &amp; 5.3</span>
+                  <span class="chip ref" onclick="openRefModal('ref10')">Ref 10</span>
+                  <span class="chip sg" onclick="openStudyGuide(5)">Study Guide 5</span>
+                </td>
+                <td><span class="tag-asynch">Activity 5.2-A</span> Read Sections 5.2 (1–22) and 5.3 (15–44, 51–58); watch Ref 10 videos.</td>
+              </tr>
+              <tr data-mod="m5" data-type="f2f">
+                <td><strong>30 Oct, 02 Nov</strong></td>
+                <td><strong>5C, 5F–5I</strong> – Substitution &amp; FTC Lecture</td>
+                <td><span class="chip ref" onclick="openRefModal('ref1')">Ref 1: Sec 5.2 &amp; 5.3</span></td>
+                <td><span class="tag-f2f">Activity 5.2-F</span> Lecture and guided practice on u-substitution, definite integrals, and FTC.</td>
+              </tr>
+              <tr data-mod="exam" data-type="exam">
+                <td><strong>03 Nov</strong></td>
+                <td><strong>HOLIDAY (All Souls’ Day)</strong></td>
+                <td>—</td>
+                <td>No classes.</td>
+              </tr>
+              <tr data-mod="m5" data-type="f2f">
+                <td><strong>05, 06 Nov</strong></td>
+                <td>Module 4 Review &amp; Integration Practice</td>
+                <td><span class="chip sg" onclick="openStudyGuide(4)">Study Guide 4</span> <span class="chip sg" onclick="openStudyGuide(5)">Study Guide 5</span></td>
+                <td><span class="tag-f2f">F2F</span> Practice session &amp; consultation ahead of rescheduled Exam 3.</td>
+              </tr>
+              <tr data-mod="exam" data-type="exam">
+                <td><strong>09, 10 Nov</strong></td>
+                <td><strong>LONG EXAM 3 (Module 4)</strong></td>
+                <td>Applications of Differentiation (Rescheduled from Oct 23)</td>
+                <td><span class="tag-exam">Exam 3</span> Proctored face-to-face examination.</td>
+              </tr>
+              <tr data-mod="m5" data-type="f2f">
+                <td><strong>12, 13 Nov</strong></td>
+                <td><strong>5C, 5F–5I</strong> – Definite Integrals &amp; FTC Consolidation</td>
+                <td><span class="chip ref" onclick="openRefModal('ref1')">Ref 1: Sec 5.2 &amp; 5.3</span></td>
+                <td><span class="tag-f2f">Activity 5.2-F (cont.)</span> Practice problem solving on definite integration and FTC.</td>
+              </tr>
+              <tr data-mod="m5" data-type="f2f">
+                <td><strong>16–20, 23–26 Nov</strong></td>
+                <td><strong>5J</strong> – Areas Between Curves &amp; Business/Econ Applications</td>
+                <td>
+                  <span class="chip ref" onclick="openRefModal('ref1')">Ref 1: Sec 5.4 &amp; 5.5</span>
+                  <span class="chip ref" onclick="openRefModal('ref10')">Ref 10</span>
+                  <span class="chip sg" onclick="openStudyGuide(5)">Study Guide 5</span>
+                </td>
+                <td><span class="tag-asynch">Activity 5.3-A</span> + <span class="tag-f2f">Activity 5.3-F</span> Lecture and practice on areas, wealth distribution, average value, and consumers' surplus.</td>
+              </tr>
+              <tr data-mod="m5" data-type="f2f">
+                <td><strong>27 Nov</strong></td>
+                <td><strong>5D</strong> – Integration by Parts</td>
+                <td>
+                  <span class="chip ref" onclick="openRefModal('ref1')">Ref 1: Sec 6.1</span>
+                  <span class="chip ref" onclick="openRefModal('ref5')">Ref 5</span>
+                  <span class="chip sg" onclick="openStudyGuide(5)">Study Guide 5</span>
+                </td>
+                <td><span class="tag-asynch">Activity 5.4-A</span> + <span class="tag-f2f">Activity 5.4-F</span> Lecture and practice exercises on Integration by Parts (Items 1–26).</td>
+              </tr>
+              <tr data-mod="exam" data-type="exam">
+                <td><strong>Finals Week</strong></td>
+                <td><strong>LONG EXAM 4 (Module 5)</strong></td>
+                <td>Integrals and Their Applications (5A–5J)</td>
+                <td><span class="tag-exam">Exam 4</span> Proctored final module examination.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         TAB 3: STUDY GUIDES (MODULES 1–5)
+    ========================================================== -->
+    <section id="tab-guides" class="tab-panel">
+      <div class="card">
+        <h2>Interactive Module Study Guides (Modules 1–5)</h2>
+        <p>Select a module below to view its Intended Learning Outcomes, activity breakdown, textbook exercise sets, and direct YouTube video links.</p>
+
+        <div class="sg-selector">
+          <button class="sg-btn active" id="sg-btn-1" onclick="selectSG(1)">Study Guide 1: Preliminaries</button>
+          <button class="sg-btn" id="sg-btn-2" onclick="selectSG(2)">Study Guide 2: Limits</button>
+          <button class="sg-btn" id="sg-btn-3" onclick="selectSG(3)">Study Guide 3: Derivatives</button>
+          <button class="sg-btn" id="sg-btn-4" onclick="selectSG(4)">Study Guide 4: Applications</button>
+          <button class="sg-btn" id="sg-btn-5" onclick="selectSG(5)">Study Guide 5: Integrals</button>
+        </div>
+
+        <!-- STUDY GUIDE 1 -->
+        <div id="sg-view-1" class="sg-view active">
+          <div class="callout">
+            <strong>Module 1 Learning Outcomes:</strong> (1) Define functions and explain their key properties; (2) Interpret graphs of functions by identifying intercepts, intersections, and optimal values; (3) Construct functions that model real-world scenarios in business, economics, and the sciences; (4) Solve multi-step problems and interpret their relationships in applied contexts.
+          </div>
+
+          <h3>Activity 1.1-A (Asynchronous) &amp; 1.1-F (F2F – 120 mins)</h3>
+          <ul>
+            <li><strong>Read &amp; Practice (Ref 1):</strong> Section 1.1 – <em>Functions</em> (Items 19–68); Section 1.2 – <em>The Graph of a Function</em> (Items 13–49).</li>
+            <li><strong>Primary Videos (Ref 6 – The Price is Mike):</strong>
+              <a href="https://youtu.be/wGBDN0YAxew" target="_blank" rel="noopener">Function Basics (1.1 pt 1)</a> •
+              <a href="https://youtu.be/YA2hfmgaIM4" target="_blank" rel="noopener">Piecewise Functions (1.1 pt 2)</a> •
+              <a href="https://youtu.be/YVYCKM-ZpUs" target="_blank" rel="noopener">Functions in Economics (1.1 pt 3)</a> •
+              <a href="https://youtu.be/ev1PGM1QVbw" target="_blank" rel="noopener">Function Composition (1.1 pt 4)</a> •
+              <a href="https://youtu.be/zKHZUG-EGsc" target="_blank" rel="noopener">Graphing Functions (1.2 pt 1)</a> •
+              <a href="https://youtu.be/rMYccN1F2yg" target="_blank" rel="noopener">Graphing Quadratics (1.2 pt 2)</a>
+            </li>
+            <li><strong>Optional Videos (Ref 3 – Prof. V):</strong>
+              <a href="https://youtu.be/oZKNi-OCxjU" target="_blank" rel="noopener">Functions (#5)</a> •
+              <a href="https://youtu.be/hikE1pWmHGk" target="_blank" rel="noopener">Graph of a Function (#6)</a> •
+              <a href="https://youtu.be/0TEobffw_BM" target="_blank" rel="noopener">Library &amp; Piecewise Functions (#8)</a> •
+              <a href="https://youtu.be/dDeBs5lBW-M" target="_blank" rel="noopener">Composite Functions (#20)</a>
+            </li>
+          </ul>
+
+          <h3>Activity 1.2-A (Asynchronous) &amp; 1.2-F (F2F – 240 mins)</h3>
+          <ul>
+            <li><strong>Read &amp; Practice (Ref 1 &amp; Ref 2):</strong> Ref 1 Sec 4.1 – <em>Exponential Functions; Continuous Compounding</em> (Items 44–58); Ref 1 Sec 4.2 – <em>Logarithmic Functions</em> (skip Ex 4.2.13–4.2.14; Items 44–54 EVEN only); Ref 2 Sec 1.4 – <em>Inverse Functions</em> (exclude inverse trig; Items 184–206).</li>
+            <li><strong>Primary Videos (Ref 9 – The Price is Mike):</strong>
+              <a href="https://youtu.be/0rtU8wvcawc" target="_blank" rel="noopener">Exponential Functions (4.1 pt 1)</a> •
+              <a href="https://youtu.be/nnptG_PL5qM" target="_blank" rel="noopener">Present &amp; Future Value (4.1 pt 2)</a> •
+              <a href="https://youtu.be/8ApOScAk3Ps" target="_blank" rel="noopener">Logarithmic Functions (4.2 pt 1)</a> •
+              <a href="https://youtu.be/_y9zuZDTdoE" target="_blank" rel="noopener">Solving Exponential Equations (4.2 pt 2)</a>
+            </li>
+            <li><strong>Optional Videos (Ref 3 – Prof. V):</strong>
+              <a href="https://youtu.be/aKOxSQKoImc" target="_blank" rel="noopener">Inverse Functions (#21)</a> •
+              <a href="https://youtu.be/QSmtd2a-Bao" target="_blank" rel="noopener">Exponential Functions (#22)</a> •
+              <a href="https://youtu.be/L55dVZJQfYo" target="_blank" rel="noopener">Logarithmic Functions (#23)</a>
+            </li>
+          </ul>
+
+          <h3>Activity 1.3-A (Asynchronous) &amp; 1.3-F (F2F – Quiz 1, 20 mins)</h3>
+          <ul>
+            <li><strong>Primary Videos (Ref 6 – The Price is Mike):</strong>
+              <a href="https://youtu.be/6RRBfCZ4QJg" target="_blank" rel="noopener">Mathematical Modeling (1.4 pt 1)</a> •
+              <a href="https://youtu.be/DxlCOpS48mA" target="_blank" rel="noopener">Proportionality Modeling (1.4 pt 2)</a> •
+              <a href="https://youtu.be/IbhQ3EupApU" target="_blank" rel="noopener">Modeling in Economics (1.4 pt 3)</a>
+            </li>
+          </ul>
+        </div>
+
+        <!-- STUDY GUIDE 2 -->
+        <div id="sg-view-2" class="sg-view">
+          <div class="callout">
+            <strong>Module 2 Learning Outcomes:</strong> (1) Evaluate the limit via its properties; (2) Decide if and where a function is continuous; (3) Interpret limits through investigating applied problems.
+          </div>
+
+          <h3>Activity 2.1-A (Asynchronous) &amp; 2.1-F (F2F)</h3>
+          <ul>
+            <li><strong>Read &amp; Practice (Ref 1):</strong> Section 1.5 – <em>Limits (until Example 1.5.6)</em>; Practice Exercises: Items 13–56 <em>(excluding infinite limits and limits at infinity)</em>.</li>
+            <li><strong>Primary Videos (Ref 6):</strong>
+              <a href="https://youtu.be/AyoWyCauR5g" target="_blank" rel="noopener">Numerical Approximation &amp; Limit Properties (1.5 pt 1)</a> •
+              <a href="https://youtu.be/VcZKyP6BxS0" target="_blank" rel="noopener">Using Algebra &amp; Limit Properties (1.5 pt 2)</a>
+            </li>
+            <li><strong>Optional Video (Ref 4):</strong> <a href="https://youtu.be/UpEejH7Gkoo" target="_blank" rel="noopener">Calculating Limits Using Limit Laws (#3)</a></li>
+          </ul>
+
+          <h3>Activity 2.2-A (Asynchronous), 2.2-F &amp; 2.3-F (F2F – 120 mins each)</h3>
+          <ul>
+            <li><strong>Read &amp; Practice (Ref 1):</strong> Sec 1.5 <em>(after Ex 1.5.6; infinite limits / limits at infinity from Items 13–56)</em>; Sec 3.3 – <em>Curve Sketching (until Ex 3.3.2; Items 1–16)</em>; Sec 1.6 – <em>One-Sided Limits &amp; Continuity (until Ex 1.6.8; Items 1–42)</em>.</li>
+            <li><strong>Primary Videos (Ref 6):</strong>
+              <a href="https://youtu.be/Dw5-PXELnqY" target="_blank" rel="noopener">Limits at Infinity (1.5 pt 3)</a> •
+              <a href="https://youtu.be/I7-srUI1dLU" target="_blank" rel="noopener">Horizontal &amp; Vertical Asymptotes</a> •
+              <a href="https://youtu.be/nM3rnXdekA8" target="_blank" rel="noopener">One-Sided Limits (1.6 pt 1)</a> •
+              <a href="https://youtu.be/GeB0RCHAQ48" target="_blank" rel="noopener">Continuity (1.6 pt 2)</a>
+            </li>
+            <li><strong>Optional Videos (Ref 4):</strong>
+              <a href="https://youtu.be/5R0TcAn7z2Y" target="_blank" rel="noopener">Limit of a Function (#2)</a> •
+              <a href="https://youtu.be/HabbEwCWC7M" target="_blank" rel="noopener">Homework Exercises Pt 1</a> •
+              <a href="https://youtu.be/xd-Zo_MTP1E" target="_blank" rel="noopener">Infinite Limits</a> •
+              <a href="https://youtu.be/IQKDJz3rOd0" target="_blank" rel="noopener">Limits at Infinity (#6)</a> •
+              <a href="https://youtu.be/EEJ0wrljWGk" target="_blank" rel="noopener">Absolute Value Limits</a> •
+              <a href="https://youtu.be/M4jOfowUwq8" target="_blank" rel="noopener">Continuity &amp; Piecewise Functions</a>
+            </li>
+          </ul>
+        </div>
+
+        <!-- STUDY GUIDE 3 -->
+        <div id="sg-view-3" class="sg-view">
+          <div class="callout">
+            <strong>Module 3 Learning Outcomes:</strong> (1) Compute a variety of derivatives using their definition and techniques of differentiation; (2) Interpret derivatives through investigating applied problems.
+          </div>
+
+          <ul>
+            <li><strong>Activity 3.1-A &amp; 3.1-F / 3.2-F (120 mins each):</strong> Read Ref 1 Sec 2.1 – <em>The Derivative</em> &amp; Sec 2.2 – <em>Techniques of Differentiation</em>; complete section exercises and F2F group work.</li>
+            <li><strong>Activity 3.3-A &amp; 3.3-F (120 mins):</strong> Read Ref 1 Sec 2.3 – <em>Product and Quotient Rules; Higher-Order Derivatives</em>; solve section exercises and boardworks.</li>
+            <li><strong>Activity 3.4-A &amp; 3.4-F (120 mins):</strong> Read Ref 1 Sec 2.4 – <em>The Chain Rule</em>; solve section exercises and boardworks.</li>
+          </ul>
+        </div>
+
+        <!-- STUDY GUIDE 4 -->
+        <div id="sg-view-4" class="sg-view">
+          <div class="callout">
+            <strong>Module 4 Learning Outcomes:</strong> (1) Use implicit differentiation to find derivatives of equations with interdependent variables and apply this to related rates problems; (2) Compute and apply derivatives of exponential and logarithmic functions; (3) Solve optimization problems and sketch graphs to analyze the behavior of functions in applied contexts.
+          </div>
+
+          <h3>Activity 4.1-A &amp; 4.1-F: Implicit Differentiation &amp; Related Rates</h3>
+          <ul>
+            <li><strong>Read &amp; Practice (Ref 1):</strong> Section 2.6 – <em>Implicit Differentiation and Related Rates</em> (Items 01–46).</li>
+            <li><strong>Videos (Ref 7 &amp; Ref 4):</strong>
+              <a href="https://youtu.be/ydUltdWebqM" target="_blank" rel="noopener">Implicit Differentiation (2.6 pt 1)</a> •
+              <a href="https://youtu.be/KMH_2dETl0o" target="_blank" rel="noopener">Related Rates (2.6 pt 2)</a> •
+              <a href="https://youtu.be/O7xiSQFz0_A" target="_blank" rel="noopener">Prof. V: Implicit Diff (#13)</a> •
+              <a href="https://youtu.be/Pr608InvjMw" target="_blank" rel="noopener">Prof. V: Related Rates (#17)</a>
+            </li>
+          </ul>
+
+          <h3>Activity 4.2-A: Marginal Analysis &amp; Approximation by Increments</h3>
+          <ul>
+            <li><strong>Read &amp; Practice (Ref 1):</strong> Section 2.5 – <em>Marginal Analysis and Approximations Using Increments</em> (Items 01–22).</li>
+            <li><strong>Videos (Ref 7 &amp; Ref 4):</strong>
+              <a href="https://youtu.be/or-DBmqxEgY" target="_blank" rel="noopener">Marginal Cost (2.5 pt 1)</a> •
+              <a href="https://youtu.be/MIuy48Uoprg" target="_blank" rel="noopener">Approximation by Increments (2.5 pt 2)</a> •
+              <a href="https://youtu.be/At9u41SKnPI" target="_blank" rel="noopener">Prof. V: Linear Approximations (#18)</a>
+            </li>
+          </ul>
+
+          <h3>Activity 4.3-A &amp; 4.3-F: Curve Sketching</h3>
+          <ul>
+            <li><strong>Read &amp; Practice (Ref 1):</strong> Sections 3.1, 3.2, and 3.3 (focus on polynomial curve sketching exercises).</li>
+          </ul>
+
+          <h3>Activity 4.4-A &amp; 4.4-F: Optimization &amp; Elasticity of Demand</h3>
+          <ul>
+            <li><strong>Read &amp; Practice (Ref 1):</strong> Section 3.4 – <em>Optimization; Elasticity of Demand</em> (Items 01–44).</li>
+            <li><strong>Videos (Ref 8 &amp; Ref 4):</strong>
+              <a href="https://youtu.be/L9im7-yP73M" target="_blank" rel="noopener">Finding Absolute Extrema (3.4 pt 1)</a> •
+              <a href="https://youtu.be/VK0Ke6Y-avU" target="_blank" rel="noopener">Maximizing Profit via Marginal Analysis (3.4 pt 2)</a> •
+              <a href="https://youtu.be/UDo-2aIugb0" target="_blank" rel="noopener">Price Elasticity of Demand (3.4 pt 3)</a> •
+              <a href="https://youtu.be/bW1O4W-qsFw" target="_blank" rel="noopener">Prof. V: Optimization (Sec 4.7)</a>
+            </li>
+          </ul>
+
+          <h3>Activity 4.5-A &amp; 4.5-F: Derivatives of Exponential &amp; Logarithmic Functions</h3>
+          <ul>
+            <li><strong>Read &amp; Practice (Ref 1):</strong> Section 4.3 – <em>Differentiation of Exponential and Logarithmic Functions</em> (Items 01–72). <em>(Section 4.4 skipped.)</em></li>
+            <li><strong>Videos (Ref 9 &amp; Ref 4):</strong>
+              <a href="https://youtu.be/clI6bPOsM3E" target="_blank" rel="noopener">Derivative of Exponential Functions (4.3 pt 1)</a> •
+              <a href="https://youtu.be/I4duP-uTQg8" target="_blank" rel="noopener">Derivative of Logarithmic Functions (4.3 pt 2)</a> •
+              <a href="https://youtu.be/yrpan-knlzU" target="_blank" rel="noopener">Prof. V: Log Derivatives (#14)</a> •
+              <a href="https://youtu.be/_Kupym1kR1s" target="_blank" rel="noopener">Prof. V: Logarithmic Differentiation</a>
+            </li>
+          </ul>
+        </div>
+
+        <!-- STUDY GUIDE 5 -->
+        <div id="sg-view-5" class="sg-view">
+          <div class="callout">
+            <strong>Module 5 Learning Outcomes:</strong> (1) Compute indefinite and definite integrals; (2) Solve the area of a bounded plane region; (3) Examine and solve various applied problems using applicable integration techniques.
+          </div>
+
+          <h3>Activity 5.1-A &amp; 5.1-F: Indefinite Integration</h3>
+          <ul>
+            <li><strong>Read &amp; Practice (Ref 1):</strong> Section 5.1 – <em>Indefinite Integration and Differential Equations</em> (Items 1–30 and 43–46).</li>
+            <li><strong>Videos (Ref 10 &amp; Ref 4):</strong>
+              <a href="https://youtu.be/FYLDStLQL_M" target="_blank" rel="noopener">Rules for Antiderivatives (5.1 pt 1)</a> •
+              <a href="https://youtu.be/ccZdG9rCLv8" target="_blank" rel="noopener">Intro Antiderivatives (5.1 pt 2)</a> •
+              <a href="https://youtu.be/sjEb9JnZeKE" target="_blank" rel="noopener">Prof. V: Antiderivatives (4.9)</a> •
+              <a href="https://youtu.be/uExHDDhwV7k" target="_blank" rel="noopener">Prof. V: Net Change Theorem (5.4)</a>
+            </li>
+          </ul>
+
+          <h3>Activity 5.2-A &amp; 5.2-F: Substitution, Definite Integrals &amp; FTC</h3>
+          <ul>
+            <li><strong>Read &amp; Practice (Ref 1):</strong> Section 5.2 – <em>Integration by Substitution</em> (Items 01–22); Section 5.3 – <em>The Definite Integral and FTC</em> (Items 15–44 and 51–58).</li>
+            <li><strong>Videos (Ref 10 &amp; Ref 4):</strong>
+              <a href="https://youtu.be/UqBEY-vJzPg" target="_blank" rel="noopener">Indefinite Integrals using Substitution (5.2 pt 1)</a> •
+              <a href="https://youtu.be/HSObwDpBEsc" target="_blank" rel="noopener">Substitution in Diff. Equations (5.2 pt 3)</a> •
+              <a href="https://youtu.be/0iMcdzCn4K0" target="_blank" rel="noopener">Definite Integrals as Area (5.3 pt 1)</a> •
+              <a href="https://youtu.be/kei3X2qUO2k" target="_blank" rel="noopener">Definite Integration (5.3 pt 2)</a> •
+              <a href="https://youtu.be/BfCHIvuseqE" target="_blank" rel="noopener">Fundamental Theorem of Calculus (5.3 pt 3)</a> •
+              <a href="https://youtu.be/ljEW7uO1Rms" target="_blank" rel="noopener">Prof. V: Definite Integral (5.2)</a> •
+              <a href="https://youtu.be/Nl7uu5fZgI0" target="_blank" rel="noopener">Prof. V: FTC (5.3)</a>
+            </li>
+          </ul>
+
+          <h3>Activity 5.3-A &amp; 5.3-F: Applications of Definite Integration</h3>
+          <ul>
+            <li><strong>Read &amp; Practice (Ref 1):</strong> Section 5.4 – <em>Distribution of Wealth and Average Value</em> (Items 01–18); Section 5.5 – <em>Additional Applications to Business and Economics</em> (Items 01–19).</li>
+            <li><strong>Videos (Ref 10 &amp; Ref 4):</strong>
+              <a href="https://youtu.be/hwOOKc3H9fU" target="_blank" rel="noopener">Applying Definite Integrals (5.4 pt 1)</a> •
+              <a href="https://youtu.be/BlWOtIRVuVs" target="_blank" rel="noopener">Consumers’ Surplus (5.5 pt 2)</a> •
+              <a href="https://youtu.be/magVk3Hn1K8" target="_blank" rel="noopener">Finance Applications of Definite Integration (5.5 pt 3)</a> •
+              <a href="https://youtu.be/Q_WjTgFwTbA" target="_blank" rel="noopener">Prof. V: Areas Between Curves (6.1)</a>
+            </li>
+          </ul>
+
+          <h3>Activity 5.4-A &amp; 5.4-F: Integration by Parts</h3>
+          <ul>
+            <li><strong>Read &amp; Practice (Ref 1):</strong> Section 6.1 – <em>Integration by Parts</em> (Items 01–26).</li>
+            <li><strong>Video (Ref 5):</strong> <a href="https://youtu.be/0klrkpMUsXA" target="_blank" rel="noopener">Calculus 2: Integration by Parts (#1) | Math with Professor V</a></li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         TAB 4: GRADING, RUBRICS & POLICIES
+    ========================================================== -->
+    <section id="tab-grading" class="tab-panel">
+      <div class="grid-2">
+        <div class="card">
+          <h2>Course Requirements &amp; Weights</h2>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Requirement</th>
+                  <th>Weight</th>
+                  <th>Coverage &amp; Notes</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>Exams (EX)</strong></td>
+                  <td><strong>60%</strong></td>
+                  <td>
+                    4 proctored face-to-face Long Exams:<br/>
+                    • <strong>LE 1:</strong> Module 1<br/>
+                    • <strong>LE 2:</strong> Modules 2 &amp; 3<br/>
+                    • <strong>LE 3:</strong> Module 4<br/>
+                    • <strong>LE 4:</strong> Module 5
+                  </td>
+                </tr>
+                <tr>
+                  <td><strong>Quizzes &amp; Assignments (QA)</strong></td>
+                  <td><strong>30%</strong></td>
+                  <td>Short (15–20 min) pen-and-paper quizzes (announced or unannounced; <strong>no make-up quizzes</strong>) plus module assignments.</td>
+                </tr>
+                <tr>
+                  <td><strong>Participation (PA)</strong></td>
+                  <td><strong>10%</strong></td>
+                  <td>Active engagement in discussions/boardworks and <strong>Attendance (AT)</strong> across all F2F sessions.</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <h3>Interactive Grade Transmutation Estimator</h3>
+          <div class="calc-box">
+            <div class="calc-row">
+              <label for="inEX">Exams Average (0–100) [60%]:</label>
+              <input type="number" id="inEX" min="0" max="100" value="85" oninput="calcGrade()" />
+            </div>
+            <div class="calc-row">
+              <label for="inQA">Quizzes &amp; Assignments (0–100) [30%]:</label>
+              <input type="number" id="inQA" min="0" max="100" value="88" oninput="calcGrade()" />
+            </div>
+            <div class="calc-row">
+              <label for="inPA">Participation &amp; Attendance (0–100) [10%]:</label>
+              <input type="number" id="inPA" min="0" max="100" value="95" oninput="calcGrade()" />
+            </div>
+            <div class="calc-result" id="gradeOutput">
+              Estimated Final Score: 86.90% → UP Grade: <strong>1.75</strong>
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <h2>UP Grading Transmutation Table</h2>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Final Score (FG)</th>
+                  <th>UP Grade</th>
+                  <th>Descriptive Rating</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr><td>98 – 100</td><td><strong>1.0</strong></td><td>Excellent</td></tr>
+                <tr><td>94 – 97</td><td><strong>1.25</strong></td><td>—</td></tr>
+                <tr><td>90 – 93</td><td><strong>1.50</strong></td><td>Very Good</td></tr>
+                <tr><td>85 – 89</td><td><strong>1.75</strong></td><td>—</td></tr>
+                <tr><td>80 – 84</td><td><strong>2.0</strong></td><td>Good</td></tr>
+                <tr><td>75 – 79</td><td><strong>2.25</strong></td><td>—</td></tr>
+                <tr><td>70 – 74</td><td><strong>2.50</strong></td><td>Satisfactory</td></tr>
+                <tr><td>65 – 69</td><td><strong>2.75</strong></td><td>—</td></tr>
+                <tr><td>60 – 64</td><td><strong>3.0</strong></td><td>Passed</td></tr>
+                <tr><td>50 – 59 <em>(50–60 in guide)</em></td><td><strong>4.0</strong></td><td>Conditional Failure</td></tr>
+                <tr><td>0 – 49</td><td><strong>5.0</strong></td><td>Failed</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>Assessment Rubric (Exams, Quizzes &amp; Groupworks)</h2>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Criteria</th>
+                <th>Excellent (4)</th>
+                <th>Proficient (3)</th>
+                <th>Developing (2)</th>
+                <th>Beginning (1–0)</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Conceptual Understanding (30%)</strong></td>
+                <td>Clear, precise, connected</td>
+                <td>Mostly correct</td>
+                <td>Partial, vague</td>
+                <td>Minimal / incorrect</td>
+              </tr>
+              <tr>
+                <td><strong>Procedural Fluency (30%)</strong></td>
+                <td>Accurate, efficient</td>
+                <td>Correct w/ minor errors</td>
+                <td>Frequent errors</td>
+                <td>Incorrect / missing</td>
+              </tr>
+              <tr>
+                <td><strong>Applied Problem-Solving (30%)</strong></td>
+                <td>Effective modeling &amp; interpretation</td>
+                <td>Adequate modeling</td>
+                <td>Flawed / incomplete</td>
+                <td>Unable to apply</td>
+              </tr>
+              <tr>
+                <td><strong>Communication (10%)</strong></td>
+                <td>Clear, organized, proper notation</td>
+                <td>Mostly clear</td>
+                <td>Disorganized</td>
+                <td>Hard to follow</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>Class Policies &amp; Academic Citizenship</h2>
+
+        <details class="acc" open>
+          <summary>Academic Honesty</summary>
+          <div class="acc-body">
+            All forms of cheating are prohibited and subject to University and legal sanctions (ranging from suspension to expulsion via a student disciplinary tribunal). Prohibited acts include copying or allowing work to be copied, patchwriting/plagiarism, sharing or accepting quiz tips/answers, having any other person complete assignments, or failing to report observed academic dishonesty.
+          </div>
+        </details>
+
+        <details class="acc">
+          <summary>Promptness, Tardiness &amp; Submissions</summary>
+          <div class="acc-body">
+            Coursework must be submitted by the designated date, time, and platform. Due dates are final and non-negotiable unless unilaterally amended by the instructor. <strong>No excuses shall be accepted for tardiness</strong>; plan ahead for possible disruptions and emergencies.
+          </div>
+        </details>
+
+        <details class="acc">
+          <summary>Against Grade Solicitation (Article 377, University Code)</summary>
+          <div class="acc-body">
+            “No student of the University shall solicit directly or indirectly any grade from his/her professor. Any student violating this rule shall lose credit in the subject(s) regarding which such solicitation is made, without prejudice to the filing of a case for disciplinary action.” This includes negotiating for higher grades or requesting special deadline extensions directly or through a representative.
+          </div>
+        </details>
+
+        <details class="acc">
+          <summary>Consultation &amp; Courtesy Guidelines</summary>
+          <div class="acc-body">
+            <ul>
+              <li><strong>Consultation:</strong> Available during official class hours and posted consultation schedules; request synchronous consultations via email with proposed date, time, and topic.</li>
+              <li><strong>Proper Salutation:</strong> Address recipients properly (e.g., <em>“Dear Prof. Surname”</em> or <em>“Dear classmates”</em>) and sign your full name. Never address instructors by their first name, even with their title.</li>
+              <li><strong>Civil Discourse:</strong> Argue logically using facts, avoid microaggressions or personal attacks, avoid taking constructive feedback personally, and take responsibility for reading instructions carefully.</li>
+            </ul>
+          </div>
+        </details>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         TAB 5: REFERENCES & VIDEO HUB
+    ========================================================== -->
+    <section id="tab-refs" class="tab-panel">
+      <div class="card">
+        <h2>Course Textbooks &amp; Video Playlists (Ref 1 – Ref 10)</h2>
+        <p><em>Note: Course pack components on the LMS are strictly for enrolled Math 50 student use and are not for distribution or sale.</em></p>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th style="width:12%;">Code</th>
+                <th style="width:58%;">Citation / Resource Title</th>
+                <th style="width:30%;">Direct Access</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Ref 1</strong></td>
+                <td>Hoffmann, L. D., Bradley, G. L., &amp; Sobecki, D. (2013). <em>Calculus for business, economics, and the social and life sciences: Brief edition</em> (11th ed.). McGraw-Hill Education. <strong>(Main Text)</strong></td>
+                <td><a href="https://drive.google.com/file/d/13tPSWwqibSJk_eUoeNmWFDeBOVaCSzG7/view?usp=sharing" target="_blank" rel="noopener">Open Google Drive PDF ↗</a></td>
+              </tr>
+              <tr>
+                <td><strong>Ref 2</strong></td>
+                <td>Strang, G., &amp; Herman, E. J. (2016). <em>Calculus: Volume 1</em>. OpenStax.</td>
+                <td><a href="https://openstax.org/details/books/calculus-volume-1" target="_blank" rel="noopener">OpenStax Volume 1 ↗</a></td>
+              </tr>
+              <tr>
+                <td><strong>Ref 3</strong></td>
+                <td>Math TV with Professor V. <em>Precalculus Video Lectures</em> [YouTube Playlist].</td>
+                <td><a href="https://www.youtube.com/playlist?list=PLl-Np5U6u5E4sv_fgOyo6nsHMWhf3P-6T" target="_blank" rel="noopener">Watch Playlist ↗</a></td>
+              </tr>
+              <tr>
+                <td><strong>Ref 4</strong></td>
+                <td>Math TV with Professor V. <em>Calculus 1 Video Lectures</em> [YouTube Playlist].</td>
+                <td><a href="https://www.youtube.com/playlist?list=PLl-Np5U6u5E54PygbTaBsSzpSmVQVeJHq" target="_blank" rel="noopener">Watch Playlist ↗</a></td>
+              </tr>
+              <tr>
+                <td><strong>Ref 5</strong></td>
+                <td>Math TV with Professor V. <em>Calculus 2 Video Lectures</em> [YouTube Playlist].</td>
+                <td><a href="https://youtube.com/playlist?list=PLl-Np5U6u5E4z9zWlaf4Redf1iOwU720M" target="_blank" rel="noopener">Watch Playlist ↗</a></td>
+              </tr>
+              <tr>
+                <td><strong>Ref 6</strong></td>
+                <td>The Price is Mike. <em>Applied Calculus Chapter 1 Videos (Functions and Limits)</em> [YouTube Playlist].</td>
+                <td><a href="https://www.youtube.com/playlist?list=PLVn7l3TI18nz9G-1sHKsF64x4xIwWB2uA" target="_blank" rel="noopener">Watch Playlist ↗</a></td>
+              </tr>
+              <tr>
+                <td><strong>Ref 7</strong></td>
+                <td>The Price is Mike. <em>Applied Calculus Chapter 2 Videos (The Derivatives)</em> [YouTube Playlist].</td>
+                <td><a href="https://www.youtube.com/playlist?list=PLVn7l3TI18nyWoJexArOGdodcEPf3ZPjV" target="_blank" rel="noopener">Watch Playlist ↗</a></td>
+              </tr>
+              <tr>
+                <td><strong>Ref 8</strong></td>
+                <td>The Price is Mike. <em>Applied Calculus Chapter 3 Videos (Applications of the Derivatives)</em> [YouTube Playlist].</td>
+                <td><a href="https://youtube.com/playlist?list=PLVn7l3TI18nzr1Bjlp4VSPlYApHAjLrAC" target="_blank" rel="noopener">Watch Playlist ↗</a></td>
+              </tr>
+              <tr>
+                <td><strong>Ref 9</strong></td>
+                <td>The Price is Mike. <em>Applied Calculus Chapter 4 Videos (Derivatives of Exponential and Logarithmic Functions)</em> [YouTube Playlist].</td>
+                <td><a href="https://www.youtube.com/playlist?list=PLVn7l3TI18nzxoZbxmBeUNTMbQm7CkFXf" target="_blank" rel="noopener">Watch Playlist ↗</a></td>
+              </tr>
+              <tr>
+                <td><strong>Ref 10</strong></td>
+                <td>The Price is Mike. <em>Applied Calculus Chapter 5 Videos (Integrals)</em> [YouTube Playlist].</td>
+                <td><a href="https://www.youtube.com/playlist?list=PLVn7l3TI18nzoB4XkPrhQojzNIOODqv6k" target="_blank" rel="noopener">Watch Playlist ↗</a></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+  </div>
+
+  <!-- QUICK REFERENCE MODAL -->
+  <div class="modal-backdrop" id="refModal" onclick="if(event.target.id==='refModal') closeRefModal()">
+    <div class="modal-card">
+      <div class="modal-head">
+        <strong id="modalTitle" style="color:var(--up-maroon);">Resource Details</strong>
+        <button class="chip sg" onclick="closeRefModal()">Close ✕</button>
+      </div>
+      <div class="modal-body" id="modalContent"></div>
+    </div>
+  </div>
+
+  <script>
+    const refData = {
+      ref1: {
+        title: "Ref 1 — Main Textbook (Hoffmann, Bradley, & Sobecki, 2013)",
+        html: `<p><strong>Citation:</strong> Hoffmann, L. D., Bradley, G. L., &amp; Sobecki, D. (2013). <em>Calculus for business, economics, and the social and life sciences: Brief edition</em> (11th ed.). McGraw-Hill Education.</p>
+               <p><a class="btn-link" href="https://drive.google.com/file/d/13tPSWwqibSJk_eUoeNmWFDeBOVaCSzG7/view?usp=sharing" target="_blank" rel="noopener">Open Reference PDF on Google Drive ↗</a></p>`
+      },
+      ref2: {
+        title: "Ref 2 — OpenStax Calculus Volume 1",
+        html: `<p><strong>Citation:</strong> Strang, G., &amp; Herman, E. J. (2016). <em>Calculus: Volume 1</em>. OpenStax. Used primarily for Section 1.4 (Inverse Functions).</p>
+               <p><a class="btn-link" href="https://openstax.org/details/books/calculus-volume-1" target="_blank" rel="noopener">Open OpenStax Textbook ↗</a></p>`
+      },
+      ref5: {
+        title: "Ref 5 — Calculus 2 Video Lectures (Math TV with Professor V)",
+        html: `<p>Used in <strong>Module 5 (Activity 5.4-A)</strong> for Integration by Parts.</p>
+               <p><a class="btn-link" href="https://youtube.com/playlist?list=PLl-Np5U6u5E4z9zWlaf4Redf1iOwU720M" target="_blank" rel="noopener">Open YouTube Playlist ↗</a></p>`
+      },
+      ref6: {
+        title: "Ref 6 — Applied Calculus Chapter 1 Videos (The Price is Mike)",
+        html: `<p>Covers <strong>Module 1 &amp; Module 2</strong>: Functions, Graphing, Modeling, Limits, Asymptotes, and Continuity.</p>
+               <p><a class="btn-link" href="https://www.youtube.com/playlist?list=PLVn7l3TI18nz9G-1sHKsF64x4xIwWB2uA" target="_blank" rel="noopener">Open YouTube Playlist ↗</a></p>`
+      },
+      ref7: {
+        title: "Ref 7 — Applied Calculus Chapter 2 Videos (The Price is Mike)",
+        html: `<p>Covers <strong>Module 3 &amp; Module 4</strong>: Derivatives, Implicit Differentiation, Related Rates, and Marginal Analysis.</p>
+               <p><a class="btn-link" href="https://www.youtube.com/playlist?list=PLVn7l3TI18nyWoJexArOGdodcEPf3ZPjV" target="_blank" rel="noopener">Open YouTube Playlist ↗</a></p>`
+      },
+      ref8: {
+        title: "Ref 8 — Applied Calculus Chapter 3 Videos (The Price is Mike)",
+        html: `<p>Covers <strong>Module 4</strong>: Absolute Extrema, Maximizing Profit via Marginal Analysis, and Price Elasticity of Demand.</p>
+               <p><a class="btn-link" href="https://youtube.com/playlist?list=PLVn7l3TI18nzr1Bjlp4VSPlYApHAjLrAC" target="_blank" rel="noopener">Open YouTube Playlist ↗</a></p>`
+      },
+      ref9: {
+        title: "Ref 9 — Applied Calculus Chapter 4 Videos (The Price is Mike)",
+        html: `<p>Covers <strong>Modules 1 &amp; 4</strong>: Exponential and Logarithmic Functions, Present/Future Value, and Differentiation of Exp/Log Functions.</p>
+               <p><a class="btn-link" href="https://www.youtube.com/playlist?list=PLVn7l3TI18nzxoZbxmBeUNTMbQm7CkFXf" target="_blank" rel="noopener">Open YouTube Playlist ↗</a></p>`
+      },
+      ref10: {
+        title: "Ref 10 — Applied Calculus Chapter 5 Videos (The Price is Mike)",
+        html: `<p>Covers <strong>Module 5</strong>: Antiderivatives, Substitution, Definite Integrals, Fundamental Theorem of Calculus, and Consumers' Surplus.</p>
+               <p><a class="btn-link" href="https://www.youtube.com/playlist?list=PLVn7l3TI18nzoB4XkPrhQojzNIOODqv6k" target="_blank" rel="noopener">Open YouTube Playlist ↗</a></p>`
+      }
+    };
+
+    function switchTab(tabId, btnEl) {
+      document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
+      document.querySelectorAll('.nav-tab').forEach(b => b.classList.remove('active'));
+      document.getElementById('tab-' + tabId).classList.add('active');
+      if (btnEl) {
+        btnEl.classList.add('active');
+      } else {
+        const idxMap = { overview: 0, schedule: 1, guides: 2, grading: 3, refs: 4 };
+        document.querySelectorAll('.nav-tab')[idxMap[tabId]].classList.add('active');
+      }
+    }
+
+    function openStudyGuide(num) {
+      switchTab('guides');
+      selectSG(num);
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function selectSG(num) {
+      document.querySelectorAll('.sg-view').forEach(v => v.classList.remove('active'));
+      document.querySelectorAll('.sg-btn').forEach(b => b.classList.remove('active'));
+      document.getElementById('sg-view-' + num).classList.add('active');
+      document.getElementById('sg-btn-' + num).classList.add('active');
+    }
+
+    function openRefModal(refKey) {
+      const item = refData[refKey];
+      if (!item) return;
+      document.getElementById('modalTitle').textContent = item.title;
+      document.getElementById('modalContent').innerHTML = item.html;
+      document.getElementById('refModal').classList.add('open');
+    }
+
+    function closeRefModal() {
+      document.getElementById('refModal').classList.remove('open');
+    }
+
+    function filterSchedule() {
+      const q = document.getElementById('schedSearch').value.toLowerCase();
+      const mod = document.getElementById('schedModule').value;
+      const typ = document.getElementById('schedType').value;
+
+      document.querySelectorAll('#schedTable tbody tr').forEach(row => {
+        const text = row.textContent.toLowerCase();
+        const rMod = row.dataset.mod;
+        const rTyp = row.dataset.type;
+
+        const matchQ = text.includes(q);
+        const matchMod = (mod === 'all') || (rMod === mod);
+        const matchTyp = (typ === 'all') || (rTyp === typ);
+
+        row.style.display = (matchQ && matchMod && matchTyp) ? '' : 'none';
+      });
+    }
+
+    function calcGrade() {
+      const ex = Math.min(100, Math.max(0, parseFloat(document.getElementById('inEX').value) || 0));
+      const qa = Math.min(100, Math.max(0, parseFloat(document.getElementById('inQA').value) || 0));
+      const pa = Math.min(100, Math.max(0, parseFloat(document.getElementById('inPA').value) || 0));
+      const fg = 0.60 * ex + 0.30 * qa + 0.10 * pa;
+
+      let up = '5.0';
+      if (fg >= 98) up = '1.0';
+      else if (fg >= 94) up = '1.25';
+      else if (fg >= 90) up = '1.50';
+      else if (fg >= 85) up = '1.75';
+      else if (fg >= 80) up = '2.0';
+      else if (fg >= 75) up = '2.25';
+      else if (fg >= 70) up = '2.50';
+      else if (fg >= 65) up = '2.75';
+      else if (fg >= 60) up = '3.0';
+      else if (fg >= 50) up = '4.0';
+
+      document.getElementById('gradeOutput').innerHTML =
+        `Estimated Final Score: ${fg.toFixed(2)}% &rarr; UP Grade: <strong>${up}</strong>`;
+    }
+  </script>
+</body>
+</html>
