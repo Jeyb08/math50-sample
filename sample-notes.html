@@ -1,0 +1,986 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Math 50 — Marginal Analysis & Profit Optimization (Slide Deck)</title>
+
+  <!-- MathJax Configuration -->
+  <script>
+    window.MathJax = {
+      tex: {
+        inlineMath: [['$', '$'], ['\\(', '\\)']],
+        displayMath: [['$$', '$$'], ['\\[', '\\]']],
+        tags: 'ams'
+      },
+      options: {
+        skipHtmlTags: ['script', 'noscript', 'style', 'textarea', 'pre']
+      }
+    };
+  </script>
+  <script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+
+  <style>
+    :root {
+      --up-maroon: #7b1113;
+      --up-maroon-light: #fdf4f4;
+      --up-green: #014421;
+      --up-green-light: #f2f8f5;
+      --slate-900: #0f172a;
+      --slate-700: #334155;
+      --slate-600: #475569;
+      --slate-200: #e2e8f0;
+      --slate-100: #f1f5f9;
+      --card-bg: #ffffff;
+      --base-font: 15.5px;
+    }
+
+    body.projector-mode {
+      --base-font: 17.5px;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      height: 700px;
+      overflow: hidden;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Helvetica, Arial, sans-serif;
+      font-size: var(--base-font);
+      line-height: 1.55;
+      color: var(--slate-900);
+      background: #f8fafc;
+    }
+
+    /* Fixed 700px Deck Shell */
+    .deck-shell {
+      height: 700px;
+      max-width: 1000px;
+      margin: 0 auto;
+      padding: 10px 14px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    /* Top Bar (~46px) */
+    .topbar {
+      height: 46px;
+      flex-shrink: 0;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: var(--card-bg);
+      border: 1px solid var(--slate-200);
+      border-radius: 10px;
+      padding: 0 14px;
+    }
+
+    .topbar-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .badge {
+      background: var(--up-maroon);
+      color: #ffffff;
+      font-size: 0.74rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      padding: 3px 9px;
+      border-radius: 5px;
+    }
+
+    .slide-counter {
+      font-size: 0.84rem;
+      font-weight: 600;
+      color: var(--slate-600);
+    }
+
+    .topbar-actions {
+      display: flex;
+      gap: 8px;
+    }
+
+    button.btn {
+      cursor: pointer;
+      border: 1px solid var(--slate-200);
+      background: var(--slate-100);
+      color: var(--slate-900);
+      font-size: 0.82rem;
+      font-weight: 600;
+      padding: 5px 11px;
+      border-radius: 6px;
+      transition: background 0.15s ease, color 0.15s ease;
+    }
+
+    button.btn:hover {
+      background: var(--slate-200);
+    }
+
+    button.btn.primary {
+      background: var(--up-maroon);
+      color: #ffffff;
+      border-color: var(--up-maroon);
+    }
+
+    button.btn.primary:hover {
+      background: #5e0d0f;
+    }
+
+    button.btn:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+
+    /* Main Slide Stage (~578px) */
+    .stage {
+      flex: 1;
+      min-height: 0;
+      background: var(--card-bg);
+      border: 1px solid var(--slate-200);
+      border-top: 4px solid var(--up-maroon);
+      border-radius: 12px;
+      padding: 22px 28px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      box-shadow: 0 2px 6px rgba(15, 23, 42, 0.04);
+    }
+
+    .slide {
+      display: none;
+      height: 100%;
+      flex-direction: column;
+      justify-content: center;
+    }
+
+    .slide.active {
+      display: flex;
+    }
+
+    h1 {
+      margin: 0 0 10px;
+      font-size: 1.7rem;
+      line-height: 1.25;
+      color: var(--slate-900);
+    }
+
+    h2 {
+      margin: 0 0 12px;
+      font-size: 1.25rem;
+      color: var(--up-maroon);
+      border-bottom: 2px solid var(--slate-100);
+      padding-bottom: 5px;
+    }
+
+    h3 {
+      margin: 12px 0 6px;
+      font-size: 1.02rem;
+      color: var(--slate-900);
+    }
+
+    p {
+      margin: 6px 0;
+    }
+
+    ul, ol {
+      margin: 6px 0;
+      padding-left: 22px;
+    }
+
+    li {
+      margin-bottom: 6px;
+    }
+
+    .meta-strip {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 18px;
+      font-size: 0.85rem;
+      color: var(--slate-600);
+      background: var(--slate-100);
+      padding: 8px 14px;
+      border-radius: 8px;
+      margin: 10px 0 14px;
+    }
+
+    .callout {
+      border-left: 4px solid var(--up-green);
+      background: var(--up-green-light);
+      padding: 12px 16px;
+      border-radius: 0 8px 8px 0;
+      margin: 10px 0;
+    }
+
+    .callout.theorem {
+      border-left-color: var(--up-maroon);
+      background: var(--up-maroon-light);
+    }
+
+    .callout-title {
+      font-weight: 700;
+      display: block;
+      margin-bottom: 4px;
+    }
+
+    .math-scroll {
+      overflow-x: auto;
+      padding: 2px 0;
+    }
+
+    /* Interactive Visualizer (Slide 4) */
+    .viz-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+
+    .viz-grid {
+      display: grid;
+      grid-template-columns: 1fr 1.4fr;
+      gap: 16px;
+      align-items: stretch;
+      flex: 1;
+      min-height: 0;
+    }
+
+    .controls-panel {
+      background: var(--slate-100);
+      padding: 12px 14px;
+      border-radius: 10px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .slider-group {
+      margin-bottom: 6px;
+    }
+
+    .slider-group label {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.8rem;
+      font-weight: 600;
+      margin-bottom: 2px;
+    }
+
+    .slider-group input[type="range"] {
+      width: 100%;
+      margin: 0;
+      accent-color: var(--up-maroon);
+    }
+
+    .readout-box {
+      background: #ffffff;
+      border: 1px solid var(--slate-200);
+      border-radius: 8px;
+      padding: 8px 10px;
+      font-size: 0.8rem;
+      line-height: 1.45;
+      margin-top: 6px;
+    }
+
+    .canvas-wrap {
+      display: flex;
+      flex-direction: column;
+      min-height: 0;
+    }
+
+    canvas#econCanvas {
+      width: 100%;
+      height: 350px;
+      background: #ffffff;
+      border: 1px solid var(--slate-200);
+      border-radius: 10px;
+      display: block;
+    }
+
+    .legend-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      font-size: 0.8rem;
+      margin-top: 6px;
+      color: var(--slate-700);
+    }
+
+    .dot {
+      display: inline-block;
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      margin-right: 5px;
+    }
+
+    /* Worked Exercise Cards (Slide 5) */
+    .ex-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .ex-card {
+      border: 1px solid var(--slate-200);
+      border-left: 4px solid var(--up-maroon);
+      border-radius: 8px;
+      padding: 11px 14px;
+      background: #ffffff;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .ex-text {
+      font-size: 0.92rem;
+      line-height: 1.45;
+    }
+
+    .ex-text strong {
+      color: var(--up-maroon);
+    }
+
+    /* Bottom Navigation Bar (~48px) */
+    .navbar {
+      height: 48px;
+      flex-shrink: 0;
+      background: var(--card-bg);
+      border: 1px solid var(--slate-200);
+      border-radius: 10px;
+      padding: 0 14px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .dots {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+    }
+
+    .dot-btn {
+      width: 11px;
+      height: 11px;
+      border-radius: 50%;
+      border: none;
+      background: #cbd5e1;
+      cursor: pointer;
+      padding: 0;
+      transition: transform 0.15s ease, background 0.15s ease;
+    }
+
+    .dot-btn.active {
+      background: var(--up-maroon);
+      transform: scale(1.25);
+    }
+
+    .key-hint {
+      font-size: 0.78rem;
+      color: var(--slate-600);
+      margin-left: 8px;
+    }
+
+    /* Modal Popup Overlay for Worked Solutions */
+    .modal-backdrop {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.58);
+      z-index: 1000;
+      align-items: center;
+      justify-content: center;
+      padding: 18px;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal-dialog {
+      background: #ffffff;
+      width: 100%;
+      max-width: 780px;
+      max-height: 620px;
+      border-radius: 12px;
+      border-top: 5px solid var(--up-maroon);
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.25);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+
+    .modal-header {
+      padding: 12px 18px;
+      background: var(--slate-100);
+      border-bottom: 1px solid var(--slate-200);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .modal-title {
+      font-weight: 700;
+      font-size: 1rem;
+      color: var(--up-maroon);
+    }
+
+    .modal-body {
+      padding: 16px 20px;
+      overflow-y: auto;
+      font-size: 0.95rem;
+      line-height: 1.6;
+    }
+
+    .hidden-solution {
+      display: none;
+    }
+
+    @media (max-width: 700px) {
+      .viz-grid {
+        grid-template-columns: 1fr;
+      }
+      canvas#econCanvas {
+        height: 200px;
+      }
+      .key-hint {
+        display: none;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="deck-shell">
+
+    <!-- Top Control Bar -->
+    <header class="topbar">
+      <div class="topbar-left">
+        <span class="badge">Math 50 • Applied Calculus</span>
+        <span class="slide-counter" id="slideCounter">Slide 1 of 6</span>
+      </div>
+      <div class="topbar-actions">
+        <button class="btn" id="btnProjector" onclick="toggleProjector()">Projector Mode: OFF</button>
+        <button class="btn" onclick="window.open(window.location.href, '_blank', 'noopener')">Fullscreen ↗</button>
+      </div>
+    </header>
+
+    <!-- Main Slide Stage -->
+    <main class="stage">
+
+      <!-- SLIDE 1: Module Overview & ILOs -->
+      <section class="slide active" data-title="Overview & ILOs">
+        <h1>Module 4: Marginal Analysis and Profit Optimization</h1>
+        <p>
+          In business and economics, decision-makers evaluate how total cost, revenue, and profit respond to a small change in output $x$. Differential calculus translates marginal rates of change into exact optimization criteria.
+        </p>
+        <div class="meta-strip">
+          <span><strong>Prerequisites:</strong> Differentiation rules, critical numbers, Second Derivative Test</span>
+          <span><strong>Study Time:</strong> 2.5 hours</span>
+        </div>
+        <h3>Intended Learning Outcomes (ILOs)</h3>
+        <ul>
+          <li><strong>Compute</strong> marginal cost $C'(x)$, marginal revenue $R'(x)$, and marginal profit $\pi'(x)$ from differentiable total functions.</li>
+          <li><strong>Interpret</strong> marginal values economically as the approximate change from producing and selling one additional unit.</li>
+          <li><strong>Determine</strong> profit-maximizing production levels and unit prices using first- and second-order derivative conditions.</li>
+          <li><strong>Verify</strong> the intersection property between marginal cost $MC(x)$ and minimum average cost $\bar{C}(x)$.</li>
+        </ul>
+      </section>
+
+      <!-- SLIDE 2: Core Definitions & Linear Approximation -->
+      <section class="slide" data-title="Marginal Definitions">
+        <h2>1. Marginal Functions and Linear Approximation</h2>
+
+        <div class="callout">
+          <span class="callout-title">Standing Assumptions</span>
+          Let $x \ge 0$ denote units produced and sold (modeled continuously), and assume total cost $C(x)$ and total revenue $R(x)$ are twice differentiable on $(0, \infty)$.
+        </div>
+
+        <p>Given a price-demand function $p(x)$ (in PHP per unit), the primary marginal functions are:</p>
+        <div class="math-scroll">
+          $$
+          \begin{aligned}
+          \text{Marginal Revenue:} \quad MR(x) &= R'(x) = \frac{d}{dx}\bigl[x \cdot p(x)\bigr] \\
+          \text{Marginal Cost:} \quad MC(x) &= C'(x) \\
+          \text{Marginal Profit:} \quad M\pi(x) &= \pi'(x) = R'(x) - C'(x)
+          \end{aligned}
+          $$
+        </div>
+
+        <p>
+          <strong>Incremental Approximation:</strong> For a current production level $x_0$, the exact cost of producing the $(x_0 + 1)$-th unit is approximated by the derivative:
+          $$C(x_0 + 1) - C(x_0) \approx C'(x_0).$$
+        </p>
+      </section>
+
+      <!-- SLIDE 3: Interior Profit Maximization Theorem -->
+      <section class="slide" data-title="Optimization Theorem">
+        <h2>2. Interior Profit Maximization Theorem</h2>
+
+        <div class="callout theorem">
+          <span class="callout-title">Theorem (Interior Profit Maximization)</span>
+          Suppose $\pi(x) = R(x) - C(x)$ attains a local maximum at an interior output level $x^* \gt 0$. Then:
+          <ol>
+            <li><strong>First-Order Condition (FOC):</strong> $\pi'(x^*) = 0 \iff R'(x^*) = C'(x^*)$ (Marginal Revenue equals Marginal Cost).</li>
+            <li><strong>Second-Order Condition (SOC):</strong> If $\pi''(x^*) \lt 0$, i.e., $R''(x^*) \lt C''(x^*)$, then $x^*$ yields a strict local maximum profit.</li>
+          </ol>
+        </div>
+
+        <h3>Economic Intuition</h3>
+        <ul>
+          <li>If $MR(x) \gt MC(x)$, selling one more unit adds more to revenue than to cost ($\pi'(x) \gt 0$), so increasing output raises profit.</li>
+          <li>If $MR(x) \lt MC(x)$, the next unit costs more to produce than it brings in ($\pi'(x) \lt 0$), so output should be reduced.</li>
+          <li>Profit peaks where $MR(x^*) = MC(x^*)$ and marginal profit crosses from positive to negative.</li>
+        </ul>
+      </section>
+
+      <!-- SLIDE 4: Interactive Graph Lab -->
+      <section class="slide" data-title="Interactive Lab">
+        <div class="viz-header">
+          <h2 style="margin:0; border:none; padding:0;">3. Interactive Lab: $p(x) = a - bx$ and $C(x) = F + cx + dx^2$</h2>
+          <div>
+            <button class="btn primary" id="modeTotal" onclick="setGraphMode('total')">Total: R, C, π</button>
+            <button class="btn" id="modeMarginal" onclick="setGraphMode('marginal')">Marginal: MR &amp; MC</button>
+          </div>
+        </div>
+
+        <div class="viz-grid">
+          <div class="controls-panel">
+            <div>
+              <div class="slider-group">
+                <label><span>Choke Price $a$ (PHP):</span> <span id="valA">200</span></label>
+                <input type="range" id="sliderA" min="100" max="300" step="10" value="200" oninput="updateModel()" />
+              </div>
+              <div class="slider-group">
+                <label><span>Demand Slope $b$:</span> <span id="valB">0.50</span></label>
+                <input type="range" id="sliderB" min="0.20" max="1.20" step="0.05" value="0.50" oninput="updateModel()" />
+              </div>
+              <div class="slider-group">
+                <label><span>Fixed Cost $F$ (PHP):</span> <span id="valF">2400</span></label>
+                <input type="range" id="sliderF" min="500" max="5000" step="100" value="2400" oninput="updateModel()" />
+              </div>
+              <div class="slider-group">
+                <label><span>Linear Unit Cost $c$ (PHP):</span> <span id="valC">40</span></label>
+                <input type="range" id="sliderC" min="10" max="120" step="5" value="40" oninput="updateModel()" />
+              </div>
+              <div class="slider-group">
+                <label><span>Quadratic Cost $d$:</span> <span id="valD">0.30</span></label>
+                <input type="range" id="sliderD" min="0.05" max="0.80" step="0.05" value="0.30" oninput="updateModel()" />
+              </div>
+            </div>
+            <div class="readout-box" id="readoutBox"></div>
+          </div>
+
+          <div class="canvas-wrap">
+            <canvas id="econCanvas"></canvas>
+            <div class="legend-bar" id="legendBar"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SLIDE 5: Worked Exercises (Modal Popups) -->
+      <section class="slide" data-title="Worked Exercises">
+        <h2>4. Worked Exercises (Click to Open Solution Modal)</h2>
+        <div class="ex-list">
+          <div class="ex-card">
+            <div class="ex-text">
+              <strong>Example 1 (Marginal Cost):</strong> A coffee cooperative models daily total cost (in PHP) for $x\text{ kg}$ as $C(x) = 1{,}800 + 220x + 0.15x^2$ ($x \ge 0$). Find $C'(40)$ and compare it with the exact cost of producing the $41\text{st}$ kilogram.
+            </div>
+            <button class="btn primary" style="flex-shrink:0;" onclick="openModal('sol1', 'Example 1 — Marginal Cost Walkthrough')">View Solution</button>
+          </div>
+
+          <div class="ex-card">
+            <div class="ex-text">
+              <strong>Example 2 (Profit Maximization):</strong> A workshop sells lounge chairs under $p(x) = 8{,}500 - 25x$ (PHP) with weekly cost $C(x) = 18{,}000 + 2{,}500x + 15x^2$ ($0 \le x \le 340$). Find optimal output $x^*$, price $p^*$, and maximum profit $\pi(x^*)$.
+            </div>
+            <button class="btn primary" style="flex-shrink:0;" onclick="openModal('sol2', 'Example 2 — Profit Maximization Walkthrough')">View Solution</button>
+          </div>
+
+          <div class="ex-card">
+            <div class="ex-text">
+              <strong>Example 3 (Minimum Average Cost):</strong> For $C(x) = 3{,}200 + 50x + 2x^2$ ($x \gt 0$), find the output minimizing average cost $\bar{C}(x) = C(x)/x$, and verify that $MC(x) = \bar{C}(x)$ at this minimum.
+            </div>
+            <button class="btn primary" style="flex-shrink:0;" onclick="openModal('sol3', 'Example 3 — Minimum Average Cost Walkthrough')">View Solution</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- SLIDE 6: Practice Set & References -->
+      <section class="slide" data-title="Practice & References">
+        <div style="display:flex; justify-content:space-between; align-items:center; border-bottom:2px solid var(--slate-100); padding-bottom:5px; margin-bottom:10px;">
+          <h2 style="margin:0; border:none; padding:0;">5. Practice Set &amp; References</h2>
+          <button class="btn primary" onclick="openModal('solPractice', 'Practice Set — Answer Key & Proof Hint')">View Answer Key</button>
+        </div>
+
+        <ol>
+          <li><strong>Marginal Revenue Approximation:</strong> Suppose $R(x) = 450x - 0.4x^2$. Compute $R'(100)$ and compare it with the exact incremental revenue $R(101) - R(100)$.</li>
+          <li><strong>Optimal Production &amp; Pricing:</strong> Given demand $p(x) = 1{,}200 - 4x$ and cost $C(x) = 15{,}000 + 240x + 2x^2$, determine the profit-maximizing output $x^*$, unit price $p^*$, and maximum profit.</li>
+          <li><strong>General Proof (Average Cost):</strong> Let $C(x)$ be twice differentiable for $x \gt 0$. Prove using the Quotient Rule that $\bar{C}'(x) = 0$ if and only if $C'(x) = \bar{C}(x)$.</li>
+        </ol>
+
+        <h3>Suggested References</h3>
+        <ul>
+          <li>Hoffmann, L. D., Bradley, G. L., Sobecki, D., &amp; Price, M. <em>Applied Calculus for Business, Economics, and the Social and Life Sciences</em>. McGraw-Hill.</li>
+          <li>Tan, S. T. <em>Applied Calculus for the Managerial, Life, and Social Sciences</em>. Cengage Learning.</li>
+        </ul>
+      </section>
+
+    </main>
+
+    <!-- Bottom Slide Navigation Bar -->
+    <nav class="navbar">
+      <button class="btn" id="btnPrev" onclick="prevSlide()">← Previous</button>
+      <div class="dots" id="dotsContainer">
+        <span class="key-hint">Use ← / → arrow keys</span>
+      </div>
+      <button class="btn primary" id="btnNext" onclick="nextSlide()">Next →</button>
+    </nav>
+
+  </div>
+
+  <!-- Modal Popup Container -->
+  <div class="modal-backdrop" id="modalBackdrop" onclick="handleBackdropClick(event)">
+    <div class="modal-dialog" role="dialog" aria-modal="true">
+      <div class="modal-header">
+        <span class="modal-title" id="modalTitle">Solution</span>
+        <button class="btn" onclick="closeModal()">Close (Esc)</button>
+      </div>
+      <div class="modal-body math-scroll" id="modalBody"></div>
+    </div>
+  </div>
+
+  <!-- Hidden Solution Templates -->
+  <div id="sol1" class="hidden-solution">
+    <p><strong>Step 1: Differentiate $C(x)$ to obtain Marginal Cost.</strong></p>
+    $$C'(x) = 220 + 0.30x$$
+    <p><strong>Step 2: Evaluate at $x = 40$.</strong></p>
+    $$C'(40) = 220 + 0.30(40) = 220 + 12 = \text{PHP } 232.00\text{ per kg}.$$
+    <p><em>Economic Interpretation:</em> At an output of $40\text{ kg}$, total cost increases at an approximate rate of $\text{PHP } 232.00$ per additional kilogram.</p>
+    <p><strong>Step 3: Compare with the exact cost of the $41\text{st}$ kilogram.</strong></p>
+    $$
+    \begin{aligned}
+    C(41) - C(40) &= \bigl[1{,}800 + 220(41) + 0.15(41)^2\bigr] - \bigl[1{,}800 + 220(40) + 0.15(40)^2\bigr] \\
+    &= 220(1) + 0.15(1{,}681 - 1{,}600) = 220 + 12.15 = \text{PHP } 232.15.
+    \end{aligned}
+    $$
+    <p>The marginal approximation ($\text{PHP } 232.00$) underestimates the exact incremental cost ($\text{PHP } 232.15$) by $\text{PHP } 0.15$.</p>
+  </div>
+
+  <div id="sol2" class="hidden-solution">
+    <p><strong>Step 1: Formulate Revenue and Profit functions.</strong></p>
+    $$R(x) = x(8{,}500 - 25x) = 8{,}500x - 25x^2$$
+    $$\pi(x) = R(x) - C(x) = (8{,}500x - 25x^2) - (18{,}000 + 2{,}500x + 15x^2) = -18{,}000 + 6{,}000x - 40x^2.$$
+    <p><strong>Step 2: Apply the First-Order Condition $\pi'(x) = 0$.</strong></p>
+    $$\pi'(x) = 6{,}000 - 80x = 0 \implies x^* = \frac{6{,}000}{80} = 75\text{ chairs}.$$
+    <p><strong>Step 3: Verify maximality via the Second Derivative Test.</strong></p>
+    $$\pi''(x) = -80 \lt 0 \quad \text{for all } x \in (0, 340) \implies \text{global maximum at } x^* = 75.$$
+    <p><strong>Step 4: Compute optimal price and maximum profit.</strong></p>
+    $$p^* = 8{,}500 - 25(75) = \text{PHP } 6{,}625\text{ per chair}$$
+    $$\pi(75) = -18{,}000 + 6{,}000(75) - 40(75)^2 = -18{,}000 + 450{,}000 - 225{,}000 = \text{PHP } 207{,}000.$$
+  </div>
+
+  <div id="sol3" class="hidden-solution">
+    <p><strong>Step 1: Write $\bar{C}(x)$ and compute $\bar{C}'(x)$.</strong></p>
+    $$\bar{C}(x) = \frac{3{,}200}{x} + 50 + 2x = 3{,}200x^{-1} + 50 + 2x \implies \bar{C}'(x) = -\frac{3{,}200}{x^2} + 2.$$
+    <p><strong>Step 2: Solve $\bar{C}'(x) = 0$ for $x \gt 0$ and verify convexity.</strong></p>
+    $$\frac{3{,}200}{x^2} = 2 \implies x^2 = 1{,}600 \implies x = 40\text{ units}.$$
+    $$\bar{C}''(x) = \frac{6{,}400}{x^3} \gt 0 \quad \text{for all } x \gt 0 \implies \text{minimum average cost at } x = 40.$$
+    <p><strong>Step 3: Verify $MC(40) = \bar{C}(40)$.</strong></p>
+    $$MC(40) = C'(40) = 50 + 4(40) = \text{PHP } 210, \qquad \bar{C}(40) = \frac{3{,}200}{40} + 50 + 2(40) = \text{PHP } 210.$$
+  </div>
+
+  <div id="solPractice" class="hidden-solution">
+    <ul>
+      <li><strong>Item 1:</strong> $R'(x) = 450 - 0.8x \implies R'(100) = 370$. Exact incremental revenue: $R(101) - R(100) = 369.60$.</li>
+      <li><strong>Item 2:</strong> $\pi(x) = -15{,}000 + 960x - 6x^2 \implies \pi'(x) = 960 - 12x = 0 \implies x^* = 80\text{ units}$, $p^* = \text{PHP } 880$, and $\pi(80) = \text{PHP } 23{,}400$ (with $\pi''(80) = -12 \lt 0$).</li>
+      <li><strong>Item 3 Hint:</strong> Differentiate $\bar{C}(x) = \dfrac{C(x)}{x}$ by the Quotient Rule:
+        $$\bar{C}'(x) = \frac{x C'(x) - C(x)}{x^2} = \frac{C'(x) - \bar{C}(x)}{x}.$$
+        For $x \gt 0$, $\bar{C}'(x) = 0$ if and only if $C'(x) - \bar{C}(x) = 0$.</li>
+    </ul>
+  </div>
+
+  <script>
+    const slides = Array.from(document.querySelectorAll('.slide'));
+    let currentSlide = 0;
+    let graphMode = 'total';
+
+    /* Build Slide Indicator Dots */
+    const dotsContainer = document.getElementById('dotsContainer');
+    const keyHint = dotsContainer.querySelector('.key-hint');
+    slides.forEach((slide, idx) => {
+      const dot = document.createElement('button');
+      dot.className = 'dot-btn' + (idx === 0 ? ' active' : '');
+      dot.title = `Slide ${idx + 1}: ${slide.dataset.title}`;
+      dot.onclick = () => goToSlide(idx);
+      dotsContainer.insertBefore(dot, keyHint);
+    });
+
+    function goToSlide(index) {
+      if (index < 0 || index >= slides.length) return;
+      slides[currentSlide].classList.remove('active');
+      dotsContainer.children[currentSlide].classList.remove('active');
+
+      currentSlide = index;
+      slides[currentSlide].classList.add('active');
+      dotsContainer.children[currentSlide].classList.add('active');
+
+      document.getElementById('slideCounter').textContent = `Slide ${currentSlide + 1} of ${slides.length}`;
+      document.getElementById('btnPrev').disabled = currentSlide === 0;
+      document.getElementById('btnNext').disabled = currentSlide === slides.length - 1;
+
+      if (currentSlide === 3) {
+        requestAnimationFrame(drawChart);
+      }
+    }
+
+    function nextSlide() {
+      goToSlide(currentSlide + 1);
+    }
+
+    function prevSlide() {
+      goToSlide(currentSlide - 1);
+    }
+
+    /* Modal Popup Controls */
+    function openModal(sourceId, title) {
+      const content = document.getElementById(sourceId).innerHTML;
+      document.getElementById('modalTitle').textContent = title;
+      document.getElementById('modalBody').innerHTML = content;
+      document.getElementById('modalBackdrop').classList.add('open');
+      if (window.MathJax && MathJax.typesetPromise) {
+        MathJax.typesetPromise([document.getElementById('modalBody')]);
+      }
+    }
+
+    function closeModal() {
+      document.getElementById('modalBackdrop').classList.remove('open');
+    }
+
+    function handleBackdropClick(e) {
+      if (e.target.id === 'modalBackdrop') closeModal();
+    }
+
+    /* Keyboard Arrow & Escape Navigation */
+    document.addEventListener('keydown', (e) => {
+      const modalOpen = document.getElementById('modalBackdrop').classList.contains('open');
+      if (e.key === 'Escape' && modalOpen) {
+        closeModal();
+        return;
+      }
+      if (modalOpen) return;
+      if (document.activeElement && document.activeElement.type === 'range') return;
+
+      if (e.key === 'ArrowRight' || e.key === 'PageDown') {
+        e.preventDefault();
+        nextSlide();
+      } else if (e.key === 'ArrowLeft' || e.key === 'PageUp') {
+        e.preventDefault();
+        prevSlide();
+      }
+    });
+
+    /* Projector Font Toggle */
+    function toggleProjector() {
+      document.body.classList.toggle('projector-mode');
+      const isOn = document.body.classList.contains('projector-mode');
+      const btn = document.getElementById('btnProjector');
+      btn.textContent = isOn ? 'Projector Mode: ON' : 'Projector Mode: OFF';
+      btn.classList.toggle('primary', isOn);
+      if (currentSlide === 3) requestAnimationFrame(drawChart);
+    }
+
+    /* Interactive Econ Chart (Slide 4) */
+    function setGraphMode(mode) {
+      graphMode = mode;
+      document.getElementById('modeTotal').classList.toggle('primary', mode === 'total');
+      document.getElementById('modeMarginal').classList.toggle('primary', mode === 'marginal');
+      drawChart();
+    }
+
+    function getParams() {
+      return {
+        a: parseFloat(document.getElementById('sliderA').value),
+        b: parseFloat(document.getElementById('sliderB').value),
+        F: parseFloat(document.getElementById('sliderF').value),
+        c: parseFloat(document.getElementById('sliderC').value),
+        d: parseFloat(document.getElementById('sliderD').value)
+      };
+    }
+
+    function updateModel() {
+      const { a, b, F, c, d } = getParams();
+      document.getElementById('valA').textContent = a.toFixed(0);
+      document.getElementById('valB').textContent = b.toFixed(2);
+      document.getElementById('valF').textContent = F.toFixed(0);
+      document.getElementById('valC').textContent = c.toFixed(0);
+      document.getElementById('valD').textContent = d.toFixed(2);
+
+      const xOpt = Math.max(0, (a - c) / (2 * (b + d)));
+      const pOpt = Math.max(0, a - b * xOpt);
+      const rOpt = a * xOpt - b * xOpt * xOpt;
+      const cOpt = F + c * xOpt + d * xOpt * xOpt;
+      const piOpt = rOpt - cOpt;
+      const mrOpt = a - 2 * b * xOpt;
+
+      const box = document.getElementById('readoutBox');
+      if (a <= c) {
+        box.innerHTML = `<strong>No positive optimum:</strong> Choke price (${a}) &le; unit cost (${c}).`;
+      } else {
+        box.innerHTML = `
+          <div><strong>Optimal Output (x*):</strong> ${xOpt.toFixed(1)} units</div>
+          <div><strong>Optimal Price (p*):</strong> PHP ${pOpt.toFixed(2)}</div>
+          <div><strong>MR(x*) = MC(x*):</strong> PHP ${mrOpt.toFixed(2)} / unit</div>
+          <div><strong>Max Profit &pi;(x*):</strong> PHP ${piOpt.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}</div>
+        `;
+      }
+      if (currentSlide === 3) drawChart();
+    }
+
+    function drawChart() {
+      const canvas = document.getElementById('econCanvas');
+      const rect = canvas.getBoundingClientRect();
+      if (!rect.width || !rect.height) return;
+
+      const dpr = window.devicePixelRatio || 1;
+      canvas.width = rect.width * dpr;
+      canvas.height = rect.height * dpr;
+
+      const ctx = canvas.getContext('2d');
+      ctx.scale(dpr, dpr);
+
+      const W = rect.width;
+      const H = rect.height;
+      const pad = { top: 18, right: 18, bottom: 32, left: 54 };
+      const plotW = W - pad.left - pad.right;
+      const plotH = H - pad.top - pad.bottom;
+
+      ctx.clearRect(0, 0, W, H);
+
+      const { a, b, F, c, d } = getParams();
+      const xMax = Math.max(40, Math.ceil((a / b) / 10) * 10);
+      const xOpt = Math.max(0, (a - c) / (2 * (b + d)));
+
+      const steps = 120;
+      const xs = Array.from({ length: steps + 1 }, (_, i) => (xMax * i) / steps);
+      let yMin = 0, yMax = 100;
+
+      const toX = x => pad.left + (x / xMax) * plotW;
+      const toY = y => pad.t ? 0 : pad.top + plotH - ((y - yMin) / (yMax - yMin)) * plotH;
+
+      const drawAxes = (xLabel, yLabel) => {
+        ctx.strokeStyle = '#cbd5e1';
+        ctx.lineWidth = 1;
+        ctx.font = '11px sans-serif';
+        ctx.fillStyle = '#475569';
+
+        ctx.beginPath();
+        ctx.moveTo(pad.left, toY(0));
+        ctx.lineTo(pad.left + plotW, toY(0));
+        ctx.moveTo(pad.left, pad.top);
+        ctx.lineTo(pad.left, pad.top + plotH);
+        ctx.stroke();
+
+        for (let i = 0; i <= 4; i++) {
+          const yVal = yMin + ((yMax - yMin) * i) / 4;
+          ctx.fillText(Math.round(yVal).toLocaleString(), 6, toY(yVal) + 4);
+          const xVal = (xMax * i) / 4;
+          ctx.fillText(Math.round(xVal), toX(xVal) - 8, pad.top + plotH + 15);
+        }
+
+        ctx.fillStyle = '#0f172a';
+        ctx.font = 'bold 11px sans-serif';
+        ctx.fillText(xLabel, pad.left + plotW - 44, pad.top + plotH + 28);
+        ctx.fillText(yLabel, pad.left + 6, pad.top + 10);
+      };
+
+      const plotCurve = (ys, color) => {
+        ctx.strokeStyle = color;
+        ctx.lineWidth = 2.4;
+        ctx.beginPath();
+        xs.forEach((x, idx) => {
+          if (idx === 0) ctx.moveTo(toX(x), toY(ys[idx]));
+          else ctx.lineTo(toX(x), toY(ys[idx]));
+        });
+        ctx.stroke();
+      };
+
+      const drawOptMarker = (xVal, yVal, color) => {
+        if (xVal <= 0 || xVal > xMax) return;
+        ctx.save();
+        ctx.setLineDash([4, 4]);
+        ctx.strokeStyle = '#64748b';
+        ctx.lineWidth = 1.2;
+        ctx.beginPath();
+        ctx.moveTo(toX(xVal), toY(yVal));
+        ctx.lineTo(toX(xVal), toY(0));
+        ctx.stroke();
+        ctx.restore();
+
+        ctx.fillStyle = color;
+        ctx.beginPath();
+        ctx.arc(toX(xVal), toY(yVal), 5, 0, Math.PI * 2);
+        ctx.fill();
+      };
+
+      if (graphMode === 'total') {
+        const rVals = xs.map(x => a * x - b * x * x);
+        const cVals = xs.map(x => F + c * x + d * x * x);
+        const piVals = xs.map((_, i) => rVals[i] - cVals[i]);
+
+        yMin = Math.min(0, ...piVals);
+        yMax = Math.max(...rVals, ...cVals, 1000) * 1.08;
+
+        drawAxes('Units (x)', 'PHP');
+        plotCurve(rVals, '#014421');
+        plotCurve(cVals, '#7b1113');
+        plotCurve(piVals, '#2563eb');
+
+        const piOpt = (a * xOpt - b * xOpt * xOpt) - (F + c * xOpt + d * xOpt * xOpt);
+        drawOptMarker(xOpt, piOpt, '#2563eb');
+
+        document.getElementById('legendBar').innerHTML = `
+          <span><i class="dot" style="background:#014421"></i>Total Revenue R(x)</span>
+          <span><i class="dot" style="background:#7b1113"></i>Total Cost C(x)</span>
+          <span><i class="dot" style="background:#2563eb"></i>Profit &pi;(x)</span>
+        `;
+      } else {
+        const mrVals = xs.map(x => a - 2 * b * x);
+        const mcVals = xs.map(x => c + 2 * d * x);
+
+        yMin = Math.min(0, ...mrVals);
+        yMax = Math.max(...mrVals, ...mcVals, 50) * 1.1;
+
+        drawAxes('Units (x)', 'PHP / unit');
+        plotCurve(mrVals, '#014421');
+        plotCurve(mcVals, '#7b1113');
+
+        drawOptMarker(xOpt, a - 2 * b * xOpt, '#0f172a');
+
+        document.getElementById('legendBar').innerHTML = `
+          <span><i class="dot" style="background:#014421"></i>Marginal Revenue MR(x)</span>
+          <span><i class="dot" style="background:#7b1113"></i>Marginal Cost MC(x)</span>
+          <span><i class="dot" style="background:#0f172a"></i>Optimum MR = MC</span>
+        `;
+      }
+    }
+
+    window.addEventListener('resize', () => {
+      if (currentSlide === 3) drawChart();
+    });
+
+    goToSlide(0);
+    updateModel();
+  </script>
+</body>
+</html>
